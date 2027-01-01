@@ -1,32 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 690" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
 <defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
-<rect x="20" y="60" width="960" height="300" rx="12" fill="#fafafa" stroke="#ddd"/>
-<text x="32" y="80" font-size="12" font-weight="700" fill="#888">Namespace edp-kafka</text>
-<rect x="60" y="130" width="260" height="110" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
-<text x="190.0" y="175.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp-controller-&lt;id&gt;</text>
-<text x="190.0" y="192.5" font-size="11.5" fill="#555555" text-anchor="middle">role: controller</text>
-<text x="190.0" y="207.5" font-size="11.5" fill="#555555" text-anchor="middle">LeaderId, the only voter</text>
-<rect x="380" y="130" width="260" height="110" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="510.0" y="175.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp-broker-&lt;id&gt;</text>
-<text x="510.0" y="192.5" font-size="11.5" fill="#555555" text-anchor="middle">role: broker</text>
-<text x="510.0" y="207.5" font-size="11.5" fill="#555555" text-anchor="middle">the only observer</text>
-<rect x="720" y="130" width="230" height="110" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="835.0" y="175.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Service</text>
-<text x="835.0" y="192.5" font-size="11.5" fill="#555555" text-anchor="middle">edp-kafka-bootstrap</text>
-<text x="835.0" y="207.5" font-size="11.5" fill="#555555" text-anchor="middle">port 9092</text>
-<rect x="60" y="280" width="260" height="50" rx="9" fill="#ffffff" stroke="#999999" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="190.0" y="310.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">metadata log (cluster state)</text>
-<rect x="380" y="280" width="260" height="50" rx="9" fill="#ffffff" stroke="#999999" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="510.0" y="310.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">partitions on its own volume</text>
-<rect x="720" y="280" width="230" height="50" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="835.0" y="310.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">order-service, notification-service</text>
-<path d="M380,170 L320,170" fill="none" stroke="#b8650a" stroke-width="2" marker-end="url(#am)"/>
-<text x="356.0" y="160.0" font-size="11" fill="#ffffff" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">fetches metadata</text>
-<text x="356.0" y="160.0" font-size="11" fill="#b8650a" text-anchor="middle">fetches metadata</text>
-<path d="M720,185 L640,185" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<path d="M190,240 L190,280" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
-<path d="M510,240 L510,280" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
-<path d="M835,280 L835,240" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<text x="500" y="30" font-size="15" fill="#444444" text-anchor="middle" font-weight="700">A controller keeps the metadata, a broker keeps the partitions, clients reach only the broker</text>
-<text x="500" y="395" font-size="13" fill="#555555" text-anchor="middle">One controller is a quorum of one: it tolerates no loss</text>
+<text x="630.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Deployment diagram: the KRaft roles on minikube</text>
+<text x="630.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">one controller keeps the metadata, one broker keeps the partitions, clients reach only the broker</text>
+<rect x="20" y="70" width="1220" height="480" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="32" y="89" font-size="12.5" font-weight="700" fill="#333333">minikube profile edp</text>
+<text x="32" y="104" font-size="10.5" fill="#666666">[Deployment Node: Kubernetes, docker driver, containerd]</text>
+<rect x="40" y="120" width="900" height="410" rx="8" fill="#f4f7fb" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="52" y="139" font-size="12.5" font-weight="700" fill="#333333">edp-kafka</text>
+<text x="52" y="154" font-size="10.5" fill="#666666">[Deployment Node: Namespace]</text>
+<rect x="60" y="170" width="230" height="340" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="72" y="189" font-size="12.5" font-weight="700" fill="#333333">edp-controller-&lt;id&gt;</text>
+<text x="72" y="204" font-size="10.5" fill="#666666">[Deployment Node: Pod, StrimziPodSet]</text>
+<rect x="390" y="170" width="230" height="340" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="402" y="189" font-size="12.5" font-weight="700" fill="#333333">edp-broker-&lt;id&gt;</text>
+<text x="402" y="204" font-size="10.5" fill="#666666">[Deployment Node: Pod, StrimziPodSet]</text>
+<rect x="690" y="305" width="230" height="60" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="702" y="324" font-size="12.5" font-weight="700" fill="#333333">edp-kafka-bootstrap</text>
+<text x="702" y="339" font-size="10.5" fill="#666666">[Deployment Node: Service, port 9092]</text>
+<rect x="980" y="120" width="240" height="410" rx="8" fill="#f4f7fb" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="992" y="139" font-size="12.5" font-weight="700" fill="#333333">edp</text>
+<text x="992" y="154" font-size="10.5" fill="#666666">[Deployment Node: Namespace]</text>
+<rect x="80" y="225" width="190" height="120" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="175.0" y="259.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Kafka controller</text>
+<text x="175.0" y="274.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka, roles:</text>
+<text x="175.0" y="288.0" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">controller]</text>
+<text x="175.0" y="306.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Leader and the only voter of</text>
+<text x="175.0" y="320.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">the metadata quorum</text>
+<path d="M80,394 L80,481 A95.0,9 0 0 0 270,481 L270,394 A95.0,9 0 0 0 80,394 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M80,394 A95.0,9 0 0 0 270,394" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="175.0" y="420.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Data volume</text>
+<text x="175.0" y="435.0" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container:</text>
+<text x="175.0" y="448.6" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">PersistentVolumeClaim, 2Gi]</text>
+<text x="175.0" y="466.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">The metadata log</text>
+<rect x="410" y="225" width="190" height="120" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="505.0" y="259.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Kafka broker</text>
+<text x="505.0" y="274.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka, roles:</text>
+<text x="505.0" y="288.0" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">broker]</text>
+<text x="505.0" y="306.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">The only observer of the</text>
+<text x="505.0" y="320.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">quorum, serves every client</text>
+<path d="M410,394 L410,481 A95.0,9 0 0 0 600,481 L600,394 A95.0,9 0 0 0 410,394 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M410,394 A95.0,9 0 0 0 600,394" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="505.0" y="413.3" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Data volume</text>
+<text x="505.0" y="427.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container:</text>
+<text x="505.0" y="441.5" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">PersistentVolumeClaim, 2Gi]</text>
+<text x="505.0" y="459.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">The partitions and a copy of</text>
+<text x="505.0" y="473.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">the metadata log</text>
+<rect x="1000" y="180" width="200" height="100" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="1100.0" y="221.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">order-service</text>
+<text x="1100.0" y="235.6" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Quarkus + Camel,</text>
+<text x="1100.0" y="249.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">Deployment]</text>
+<rect x="1000" y="390" width="200" height="100" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="1100.0" y="431.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">notification-service</text>
+<text x="1100.0" y="445.6" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Quarkus + Camel,</text>
+<text x="1100.0" y="459.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">Deployment]</text>
+<path d="M410.0,285.0 L270.0,285.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="340.0" y="262.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Fetches metadata</text>
+<text x="340.0" y="262.9" font-size="11.0" fill="#111111" text-anchor="middle">Fetches metadata</text>
+<text x="340.0" y="275.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[KRaft]</text>
+<text x="340.0" y="275.6" font-size="10.0" fill="#555555" text-anchor="middle">[KRaft]</text>
+<path d="M175.0,345.0 L175.0,385.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="211.0" y="369.1" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Appends</text>
+<text x="211.0" y="369.1" font-size="11.0" fill="#111111" text-anchor="middle">Appends</text>
+<path d="M505.0,345.0 L505.0,385.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="537.0" y="369.1" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Writes</text>
+<text x="537.0" y="369.1" font-size="11.0" fill="#111111" text-anchor="middle">Writes</text>
+<path d="M690.0,336.9 L620.0,338.1" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="655.0" y="329.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Routes to</text>
+<text x="655.0" y="329.6" font-size="11.0" fill="#111111" text-anchor="middle">Routes to</text>
+<path d="M1000.0,265.6 L889.3,305.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="908.6" y="267.2" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Publishes</text>
+<text x="908.6" y="267.2" font-size="11.0" fill="#111111" text-anchor="middle">Publishes</text>
+<text x="908.6" y="279.9" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[Kafka]</text>
+<text x="908.6" y="279.9" font-size="10.0" fill="#555555" text-anchor="middle">[Kafka]</text>
+<path d="M1000.0,404.4 L889.3,365.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="908.6" y="398.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Consumes</text>
+<text x="908.6" y="398.6" font-size="11.0" fill="#111111" text-anchor="middle">Consumes</text>
+<text x="908.6" y="411.3" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[Kafka]</text>
+<text x="908.6" y="411.3" font-size="10.0" fill="#555555" text-anchor="middle">[Kafka]</text>
+<rect x="30" y="570" width="916" height="70" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="40" y="587" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="40" y="596" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="74" y="607" font-size="11" fill="#333333">container</text>
+<rect x="40" y="616" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="74" y="627" font-size="11" fill="#333333">container: data store</text>
+<rect x="340" y="596" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3"/>
+<text x="374" y="607" font-size="11" fill="#333333">deployment node boundary</text>
+<path d="M340,623 L364,623" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="374" y="627" font-size="11" fill="#333333">relationship (synchronous)</text>
 </svg>

@@ -11,7 +11,7 @@ Consumer lag, event age and relay backlog say that something is stuck and not wh
 
 On Kubernetes the cluster is also a set of resources that an operator keeps true, and each of those can be wrong without any pod failing. The signals that explain a stuck flow come from three places: the Kafka processes, the operator, and the status of the resources the operator manages.
 
-{% include excalidraw.html file="32-metrics-path" alt="Kafka pods serve the Strimzi Metrics Reporter on port 9404, the cluster operator serves its metrics on port 8080, and kube-state-metrics watches the status of Kafka, KafkaNodePool and KafkaTopic resources; one otel-lgtm collector scrapes all three, adds the consumer group lag it asks the broker for, and sends everything on to Prometheus, which Grafana reads" caption="Figure 32.1: Pods, operator and resources report separately and land in one store" %}
+{% include excalidraw.html file="32-metrics-path" alt="Kafka pods serve the Strimzi Metrics Reporter on port 9404, the cluster operator serves its metrics on port 8080, and kube-state-metrics watches the status of Kafka, KafkaNodePool and KafkaTopic resources through the Kubernetes API; one otel-lgtm collector scrapes all three, adds the consumer group lag it asks the broker for, and sends everything on to Prometheus, which Grafana reads" caption="Figure 32.1: Pods, operator and resources report separately and land in one store" %}
 
 ## Learning objectives
 

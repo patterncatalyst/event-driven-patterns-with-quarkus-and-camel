@@ -1,0 +1,67 @@
+"""One order on the happy path, numbered step by step over the five services and their topics."""
+
+from generate_diagram import emit
+
+SVC = "Quarkus, Camel"
+TOPIC = "Kafka topic"
+
+emit(
+    "00-one-order",
+    1260,
+    1180,
+    title="Dynamic diagram: one order from placement to delivery",
+    subtitle="the happy path in numbered steps; notification-service reads each event as it lands",
+    boundaries=[
+        {"x": 60, "y": 205, "w": 1180, "h": 870, "kind": "system", "name": "Order-to-delivery"},
+        {"id": "kafka", "x": 540, "y": 280, "w": 285, "h": 770, "kind": "group", "name": "Kafka"},
+    ],
+    c4=[
+        {"id": "customer", "kind": "person", "x": 110, "y": 70, "w": 200, "h": 110,
+         "name": "Customer", "desc": "Orders an item"},
+        {"id": "order", "kind": "container", "x": 110, "y": 250, "w": 220, "h": 90,
+         "name": "order-service", "tech": SVC, "desc": "Records the order"},
+        {"id": "inventory", "kind": "container", "x": 110, "y": 370, "w": 220, "h": 90,
+         "name": "inventory-service", "tech": SVC, "desc": "Reserves the stock"},
+        {"id": "payment", "kind": "container", "x": 110, "y": 490, "w": 220, "h": 90,
+         "name": "payment-service", "tech": SVC, "desc": "Takes the payment"},
+        {"id": "shipping", "kind": "container", "x": 110, "y": 690, "w": 220, "h": 330,
+         "name": "shipping-service", "tech": SVC, "desc": "Books FASTLINE or AIRCO"},
+        {"id": "placed", "kind": "container_queue", "x": 555, "y": 320, "w": 240, "h": 70,
+         "name": "edp.orders.placed", "tech": TOPIC},
+        {"id": "reserved", "kind": "container_queue", "x": 555, "y": 440, "w": 240, "h": 70,
+         "name": "edp.inventory.reserved", "tech": TOPIC},
+        {"id": "processed", "kind": "container_queue", "x": 555, "y": 560, "w": 240, "h": 70,
+         "name": "edp.payments.processed", "tech": TOPIC},
+        {"id": "scheduled", "kind": "container_queue", "x": 555, "y": 680, "w": 240, "h": 70,
+         "name": "edp.shipping.scheduled", "tech": TOPIC},
+        {"id": "in_transit", "kind": "container_queue", "x": 555, "y": 820, "w": 240, "h": 70,
+         "name": "edp.shipping.in-transit", "tech": TOPIC},
+        {"id": "delivered", "kind": "container_queue", "x": 555, "y": 960, "w": 240, "h": 70,
+         "name": "edp.shipping.delivered", "tech": TOPIC},
+        {"id": "notification", "kind": "container", "x": 1000, "y": 590, "w": 210, "h": 110,
+         "name": "notification-service", "tech": SVC, "desc": "Tells the customer"},
+    ],
+    rels=[
+        {"src": "customer", "dst": "order", "step": 1, "label": "Places an order",
+         "tech": "HTTP POST /orders", "pos": 0.6, "lx": 60},
+        {"src": "order", "dst": "placed", "step": 2, "label": "Publishes OrderPlaced", "dashed": True, "ly": -20},
+        {"src": "placed", "dst": "inventory", "step": 3, "label": "Reads OrderPlaced", "dashed": True, "ly": -18},
+        {"src": "inventory", "dst": "reserved", "step": 4, "label": "Publishes InventoryReserved",
+         "dashed": True, "pos": 0.4, "lx": 8, "ly": -20},
+        {"src": "reserved", "dst": "payment", "step": 5, "label": "Reads InventoryReserved", "dashed": True, "ly": -20},
+        {"src": "payment", "dst": "processed", "step": 6, "label": "Publishes PaymentProcessed",
+         "dashed": True, "pos": 0.4, "lx": 4, "ly": -20},
+        {"src": "processed", "dst": "shipping", "step": 7, "label": "Reads PaymentProcessed", "dashed": True, "points": [[610, 630], [240, 690]], "ly": -22},
+        {"src": "shipping", "dst": "scheduled", "step": 8, "label": "Publishes ShipmentScheduled",
+         "dashed": True, "points": [[330, 715], [555, 715]], "lx": -8, "ly": -12},
+        {"src": "shipping", "dst": "in_transit", "step": 9, "label": "Publishes ShipmentInTransit",
+         "dashed": True, "points": [[330, 855], [555, 855]], "lx": -8, "ly": -12},
+        {"src": "shipping", "dst": "delivered", "step": 10, "label": "Publishes ShipmentDelivered",
+         "dashed": True, "points": [[330, 995], [555, 995]], "lx": -8, "ly": -12},
+        {"src": "kafka", "dst": "notification", "label": "Reads each event as it lands", "dashed": True, "ly": -14},
+        {"src": "notification", "dst": "customer", "label": "Emails the customer after each step",
+         "tech": "email", "points": [[1105, 590], [1105, 125], [310, 125]], "ly": -16},
+    ],
+    key={"x": 60, "y": 1095, "cols": 4, "colw": 250, "dashed": "asynchronous (Kafka)",
+         "solid": "synchronous"},
+)

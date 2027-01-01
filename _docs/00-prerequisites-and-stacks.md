@@ -9,7 +9,7 @@ duration: "30 minutes"
 
 Every example in the book runs on one local stack: a Kafka broker, a PostgreSQL database, a schema registry, Kafka Connect with Debezium, and a Grafana LGTM container that receives traces, metrics and logs. An example is a small Quarkus service, usually with Camel routes, plus a script that starts the stack, exercises the service and checks what happened.
 
-{% include excalidraw.html file="00-compose-stack" alt="The compose stack: curl posts to the stack-check service, which publishes to and consumes from Kafka; Connect links Kafka and PostgreSQL; the service sends telemetry to LGTM" caption="Figure 0.1: The stack every example runs on" %}
+{% include excalidraw.html file="00-compose-stack" alt="On the host, the Docker network edp runs six containers with every port published on 127.0.0.1: the developer posts orders to stack-check, which publishes to edp.orders.placed on Kafka, consumes it back and sends traces, metrics and logs to Grafana LGTM over OTLP; Kafka Connect keeps its state in Kafka topics; PostgreSQL and Apicurio Registry run alongside" caption="Figure 0.1: The stack every example runs on" %}
 
 ## Learning objectives
 
@@ -90,9 +90,13 @@ Run one stack. The services publish fixed host ports, so a second copy fails to 
 
 ## The running example
 
-Every example in the book is a piece of one business: an online shop that sells and ships physical goods. A customer orders an item. The shop records the order, reserves stock, takes payment, books a carrier and delivers the parcel, and tells the customer after each step. Five services each own one of those steps. They share no tables and react to events on Kafka. Two patterns call the order service by design: event notification fetches the current order back, and a claim check fetches a stored attachment.
+Every example in the book is a piece of one business: an online shop that sells and ships physical goods. A customer orders an item. The shop records the order, reserves stock, takes payment, books a carrier and delivers the parcel, and tells the customer after each step. An operator follows the flow through its traces, metrics and logs. No single example deploys the whole business; each one runs the slice its pattern needs.
 
-{% include excalidraw.html file="00-running-example" alt="Five services: order, inventory, payment and shipping in a row joined by topics, with notification below receiving from all of them" caption="Figure 0.2: Five services joined by topics" %}
+{% include excalidraw.html file="00-system-context" alt="System context: the customer places an order with the order-to-delivery system over HTTP and is emailed at each step; the operator watches the system's telemetry in Grafana" caption="Figure 0.2: The business every example slices" %}
+
+Five services each own one of those steps. They share no tables and react to events on Kafka. Two patterns call the order service by design: event notification fetches the current order back, and a claim check fetches a stored attachment.
+
+{% include excalidraw.html file="00-running-example" alt="Container view: the customer posts an order to order-service; each service publishes its own group of Kafka topics; inventory, payment and shipping each read the topics of the step before, order-service reads the answers of the other three, inventory also reads PaymentFailed, and notification-service reads every topic and emails the customer; every service keeps its own PostgreSQL schema" caption="Figure 0.3: Five services, their topics and their schemas" %}
 
 | Service | Owns | Reacts to | Emits |
 |---------|------|-----------|-------|
@@ -102,7 +106,9 @@ Every example in the book is a piece of one business: an online shop that sells 
 | shipping-service | `Shipment`, carrier choice | PaymentProcessed | ShipmentScheduled, ShipmentInTransit, ShipmentDelivered |
 | notification-service | `Notification` | every event | nothing |
 
-On the happy path the flow reads left to right in Figure 0.2. The order service publishes OrderPlaced. Inventory reserves stock and publishes InventoryReserved. Payment takes the money and publishes PaymentProcessed. Shipping books FASTLINE or AIRCO, then publishes ShipmentScheduled, ShipmentInTransit and ShipmentDelivered as the parcel moves. Order reacts to payment and shipment events to advance its status, and notification reads every topic to tell the customer. Apart from those fetches, no service calls another: each knows only the topics it reads and the topics it writes.
+{% include excalidraw.html file="00-one-order" alt="Dynamic view of one order in numbered steps: 1 the customer posts the order, 2 order-service publishes OrderPlaced, 3 inventory-service reads it, 4 publishes InventoryReserved, 5 payment-service reads it, 6 publishes PaymentProcessed, 7 shipping-service reads it, 8 to 10 publishes ShipmentScheduled, ShipmentInTransit and ShipmentDelivered; notification-service reads each event and emails the customer" caption="Figure 0.4: One order from placement to delivery" %}
+
+Figure 0.4 numbers the happy path. The order service publishes OrderPlaced. Inventory reserves stock and publishes InventoryReserved. Payment takes the money and publishes PaymentProcessed. Shipping books FASTLINE or AIRCO, then publishes ShipmentScheduled, ShipmentInTransit and ShipmentDelivered as the parcel moves. Order reacts to payment and shipment events to advance its status, and notification reads every topic to tell the customer. Apart from those fetches, no service calls another: each knows only the topics it reads and the topics it writes.
 
 Each service keeps its tables in its own schema of the `edp` database: `orders`, `inventory`, `payments`, `shipping` and `notifications`. The order table is named `orders` because `order` is a reserved word.
 
@@ -122,7 +128,7 @@ Nine events carry the flow. A topic name is `edp.<domain>.<event>`, with dots an
 
 The records live in `examples/domain-model`: `Order`, `InventoryItem`, `Payment`, `Shipment`, `Notification`, their status enums and a `Topics` class that holds the names above, so no example types a topic by hand. Each record validates itself in its constructor. The payload of an event is a separate record inside each example, because how much state an event carries is itself a design decision.
 
-{% include excalidraw.html file="00-order-lifecycle" alt="The order moves PLACED, PAID, SHIPPED, DELIVERED, with CANCELLED reachable from PLACED and PAID; the shipment moves PENDING, SCHEDULED, IN_TRANSIT, DELIVERED" caption="Figure 0.3: The order and shipment lifecycles" %}
+{% include excalidraw.html file="00-order-lifecycle" alt="The order moves PLACED, PAID, SHIPPED, DELIVERED, with CANCELLED reachable from PLACED and PAID; the shipment moves PENDING, SCHEDULED, IN_TRANSIT, DELIVERED" caption="Figure 0.5: The order and shipment lifecycles" %}
 
 An order moves one step at a time: `PLACED`, `PAID`, `SHIPPED`, `DELIVERED`. It can become `CANCELLED` only from `PLACED` or `PAID`. `DELIVERED` and `CANCELLED` are final. A shipment moves `PENDING`, `SCHEDULED`, `IN_TRANSIT`, `DELIVERED`. Order ids are text such as `O-1001`, and amounts carry two decimals.
 
@@ -140,7 +146,7 @@ The failure paths are part of the model:
 
 The stack-check service sets `service.name` to `stack-check` and exports all three signals over OTLP with http/protobuf to `lgtm:4318`.
 
-{% include excalidraw.html file="00-telemetry-path" alt="The service sends traces, metrics and logs through the OTLP receiver in the LGTM container, which routes them to Tempo, Prometheus and Loki" caption="Figure 0.4: One endpoint, three backends" %}
+{% include excalidraw.html file="00-telemetry-path" alt="Container view: stack-check exports traces, metrics and logs over OTLP to the OpenTelemetry Collector inside the otel-lgtm container, which writes them to Tempo, Prometheus and Loki; Grafana on port 3000 queries all three for the operator" caption="Figure 0.6: One endpoint, three backends" %}
 
 Open Grafana at [http://localhost:3000](http://localhost:3000). It needs no login. In Explore, pick a data source:
 

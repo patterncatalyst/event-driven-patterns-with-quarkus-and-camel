@@ -431,7 +431,7 @@ A **cohort** groups ClusterQueues so that they can borrow unused quota from each
 
 A batch run is hard to observe for two reasons: its pods live for seconds, and the question "why was it slow?" is often a question about waiting for quota.
 
-{% include excalidraw.html file="ai-observability-path" alt="Worker pods push traces and logs by OTLP when they exit, the runner pushes spans and step metrics, and the collector scrapes the Kueue controller over HTTPS with a bearer token; Tempo, Loki and Prometheus metrics feed the Grafana dashboard edp-batch" caption="Figure I.8: Pods push at exit, the runner reports for them, and the collector scrapes Kueue" %}
+{% include excalidraw.html file="ai-observability-path" alt="The runner creates suspended worker Jobs with TRACEPARENT in their environment; worker pods push traces and logs by OTLP when they exit, the runner pushes spans, logs and step metrics, and the collector scrapes the Kueue controller over HTTPS with a bearer token; Tempo, Loki and Prometheus metrics feed the Grafana dashboard edp-batch" caption="Figure I.8: Pods push at exit, the runner reports for them, and the collector scrapes Kueue" %}
 
 **One trace per run.** The runner opens a span for the run and stores its `traceparent` in PostgreSQL with the run. When it creates a Job it passes the value to the pod as the environment variable `TRACEPARENT`. The runner sets it in the Job's environment:
 

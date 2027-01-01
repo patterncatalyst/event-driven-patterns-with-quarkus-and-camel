@@ -40,6 +40,8 @@ Participants only execute commands. Commands go to `edp.inventory.commands` and 
 
 ### How Quarkus and Camel model it
 
+{% include excalidraw.html file="23-saga-components" alt="Inside inventory-service, StockCommandsRoute reads edp.inventory.commands and routes ReserveStock and ReleaseStock to their own routes. ReserveStockRoute joins the saga at the LRA coordinator, calls ReservationService and hands the outcome to StockReplyRoute, which publishes to edp.inventory.reserved or edp.inventory.insufficient. The coordinator calls ReleaseCompensationRoute back over HTTP, and both release routes call ReservationService, which reads and writes the inventory schema" caption="Figure 23.1: Each route does one job, and every route that changes stock goes through one idempotent service" %}
+
 The participants are the same for both orchestrators, and each Camel route does one job: reading the commands, running a command, the compensation, the reply. ReserveStock and TakePayment run inside `saga().propagation(SUPPORTS)` and register their undo:
 
 ```java
@@ -92,7 +94,7 @@ from("kafka:" + String.join(",", Topics.INVENTORY_RESERVED, Topics.INVENTORY_INS
 
 The step that sends TakePayment joins with `MANDATORY`, so it fails if no saga is in progress. When the saga completes or is cancelled, the coordinator calls the registered routes over HTTP: the participants' compensations, and the orchestrator's own `camel-cancel-order` or `camel-complete-order`. The calls are signed with a shared callback secret, and a call with a bad signature is refused with HTTP 403. Each callback is a conditional update, so a repeated call changes the order once.
 
-{% include excalidraw.html file="23-camel-saga-lra" alt="order-service sends commands over Kafka with the saga header, inventory-service and payment-service join the saga at the LRA coordinator, replies come back over Kafka, and the coordinator calls the callback routes over HTTP" caption="Figure 23.1: The coordinator owns the saga and participants register their own undo" %}
+{% include excalidraw.html file="23-camel-saga-lra" alt="order-service sends commands over Kafka with the saga header, inventory-service and payment-service join the saga at the LRA coordinator, replies come back over Kafka, and the coordinator calls the callback routes over HTTP" caption="Figure 23.2: The coordinator owns the saga and participants register their own undo" %}
 
 The saga is the coordinator's state. The orchestrator holds nothing but the routes, and the participants hold nothing but the header.
 
@@ -139,7 +141,7 @@ The output of a `listen` is the event data without its type, so the workflow bra
 
 The compensation is the tasks after a failure. A declined payment releases the stock and cancels the order. Every `listen` has a time limit, and passing it raises the standard timeout error, which a `tryCatch` catches. The payment wait refunds, releases and cancels; the reservation wait releases, in case the reply was lost, and cancels. The Serverless Workflow DSL has no compensation construct, only these tasks.
 
-{% include excalidraw.html file="23-flow-workflow" alt="The workflow tasks reserve, awaitReserved, afterReserved, takePayment, awaitPayment and afterPayment in a row, with paid going to markPaid and a decline or a timeout going through refund where needed, release and cancel, and the instance tables in PostgreSQL below" caption="Figure 23.2: The sequence is the task list and the compensation is tasks you write" %}
+{% include excalidraw.html file="23-flow-workflow" alt="The workflow tasks reserve, awaitReserved, afterReserved, takePayment, awaitPayment and afterPayment in a row, with paid going to markPaid and a decline or a timeout going through refund where needed, release and cancel, and the instance tables in PostgreSQL below" caption="Figure 23.3: The sequence is the task list and the compensation is tasks you write" %}
 
 The state is in PostgreSQL. A waiting instance has one row in the instance table and one per executed task, written as each task completes or pauses, and a completed instance is removed. That is what the workflow adds that Camel's saga does not need: tables and their migration, in the same database as the orders.
 
@@ -159,7 +161,7 @@ Both end with the order CANCELLED, the stock released and one OrderCancelled pub
 
 ## Three ways compared
 
-{% include excalidraw.html file="23-three-ways" alt="Three columns, choreography, Camel Saga with an LRA coordinator and Quarkus Flow, each with where the sequence lives, where the state lives, what triggers the compensation and what owns the time limit" caption="Figure 23.3: Three places to look when an order is stuck" %}
+{% include excalidraw.html file="23-three-ways" alt="Three columns, choreography, Camel Saga with an LRA coordinator and Quarkus Flow, each with where the sequence lives, where the state lives, what triggers the compensation and what owns the time limit" caption="Figure 23.4: Three places to look when an order is stuck" %}
 
 | | Choreography | Camel Saga with LRA | Quarkus Flow |
 |---|---|---|---|

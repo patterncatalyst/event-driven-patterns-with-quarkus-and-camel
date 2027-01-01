@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1180" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
+<text x="630.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Dynamic diagram: one order from placement to delivery</text>
+<text x="630.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">the happy path in numbered steps; notification-service reads each event as it lands</text>
+<rect x="60" y="205" width="1180" height="870" rx="8" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="72" y="224" font-size="12.5" font-weight="700" fill="#333333">Order-to-delivery</text>
+<text x="72" y="239" font-size="10.5" fill="#666666">[Software System]</text>
+<rect x="540" y="280" width="285" height="770" rx="8" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="552" y="299" font-size="12.5" font-weight="700" fill="#333333">Kafka</text>
+<rect x="110" y="94.48" width="200" height="85.52" rx="18" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<circle cx="210.0" cy="87.0" r="17.0" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<text x="210.0" y="126.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Customer</text>
+<text x="210.0" y="140.5" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Person]</text>
+<text x="210.0" y="158.7" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Orders an item</text>
+<rect x="110" y="250" width="220" height="90" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="220.0" y="283.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">order-service</text>
+<text x="220.0" y="298.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Quarkus, Camel]</text>
+<text x="220.0" y="316.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Records the order</text>
+<rect x="110" y="370" width="220" height="90" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="220.0" y="403.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">inventory-service</text>
+<text x="220.0" y="418.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Quarkus, Camel]</text>
+<text x="220.0" y="436.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Reserves the stock</text>
+<rect x="110" y="490" width="220" height="90" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="220.0" y="523.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">payment-service</text>
+<text x="220.0" y="538.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Quarkus, Camel]</text>
+<text x="220.0" y="556.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Takes the payment</text>
+<rect x="110" y="690" width="220" height="330" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="220.0" y="843.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">shipping-service</text>
+<text x="220.0" y="858.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Quarkus, Camel]</text>
+<text x="220.0" y="876.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Books FASTLINE or AIRCO</text>
+<path d="M565,320 L785,320 A10,35.0 0 0 1 785,390 L565,390 A10,35.0 0 0 1 565,320 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M785,320 A10,35.0 0 0 0 785,390" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="671.0" y="352.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.orders.placed</text>
+<text x="671.0" y="367.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<path d="M565,440 L785,440 A10,35.0 0 0 1 785,510 L565,510 A10,35.0 0 0 1 565,440 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M785,440 A10,35.0 0 0 0 785,510" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="671.0" y="472.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.inventory.reserved</text>
+<text x="671.0" y="487.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<path d="M565,560 L785,560 A10,35.0 0 0 1 785,630 L565,630 A10,35.0 0 0 1 565,560 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M785,560 A10,35.0 0 0 0 785,630" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="671.0" y="592.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.payments.processed</text>
+<text x="671.0" y="607.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<path d="M565,680 L785,680 A10,35.0 0 0 1 785,750 L565,750 A10,35.0 0 0 1 565,680 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M785,680 A10,35.0 0 0 0 785,750" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="671.0" y="712.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.shipping.scheduled</text>
+<text x="671.0" y="727.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<path d="M565,820 L785,820 A10,35.0 0 0 1 785,890 L565,890 A10,35.0 0 0 1 565,820 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M785,820 A10,35.0 0 0 0 785,890" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="671.0" y="852.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.shipping.in-transit</text>
+<text x="671.0" y="867.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<path d="M565,960 L785,960 A10,35.0 0 0 1 785,1030 L565,1030 A10,35.0 0 0 1 565,960 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M785,960 A10,35.0 0 0 0 785,1030" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="671.0" y="992.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.shipping.delivered</text>
+<text x="671.0" y="1007.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<rect x="1000" y="590" width="210" height="110" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="1105.0" y="633.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">notification-service</text>
+<text x="1105.0" y="648.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Quarkus, Camel]</text>
+<text x="1105.0" y="666.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Tells the customer</text>
+<path d="M213.2,180.0 L217.4,250.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="275.7" y="219.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">1. Places an order</text>
+<text x="275.7" y="219.9" font-size="11.0" fill="#111111" text-anchor="middle">1. Places an order</text>
+<text x="275.7" y="232.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTP POST /orders]</text>
+<text x="275.7" y="232.6" font-size="10.0" fill="#555555" text-anchor="middle">[HTTP POST /orders]</text>
+<path d="M330.0,309.5 L555.0,339.2" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="442.5" y="308.5" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">2. Publishes OrderPlaced</text>
+<text x="442.5" y="308.5" font-size="11.0" fill="#111111" text-anchor="middle">2. Publishes OrderPlaced</text>
+<path d="M555.0,370.8 L330.0,400.5" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="442.5" y="371.8" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">3. Reads OrderPlaced</text>
+<text x="442.5" y="371.8" font-size="11.0" fill="#111111" text-anchor="middle">3. Reads OrderPlaced</text>
+<path d="M330.0,429.5 L555.0,459.2" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="428.0" y="425.5" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">4. Publishes InventoryReserved</text>
+<text x="428.0" y="425.5" font-size="11.0" fill="#111111" text-anchor="middle">4. Publishes InventoryReserved</text>
+<path d="M555.0,490.8 L330.0,520.5" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="442.5" y="489.8" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">5. Reads InventoryReserved</text>
+<text x="442.5" y="489.8" font-size="11.0" fill="#111111" text-anchor="middle">5. Reads InventoryReserved</text>
+<path d="M330.0,549.5 L555.0,579.2" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="424.0" y="545.5" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">6. Publishes PaymentProcessed</text>
+<text x="424.0" y="545.5" font-size="11.0" fill="#111111" text-anchor="middle">6. Publishes PaymentProcessed</text>
+<path d="M610.0,630.0 L240.0,690.0" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="425.0" y="642.1" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">7. Reads PaymentProcessed</text>
+<text x="425.0" y="642.1" font-size="11.0" fill="#111111" text-anchor="middle">7. Reads PaymentProcessed</text>
+<path d="M330.0,715.0 L555.0,715.0" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="434.5" y="707.1" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">8. Publishes ShipmentScheduled</text>
+<text x="434.5" y="707.1" font-size="11.0" fill="#111111" text-anchor="middle">8. Publishes ShipmentScheduled</text>
+<path d="M330.0,855.0 L555.0,855.0" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="434.5" y="847.1" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">9. Publishes ShipmentInTransit</text>
+<text x="434.5" y="847.1" font-size="11.0" fill="#111111" text-anchor="middle">9. Publishes ShipmentInTransit</text>
+<path d="M330.0,995.0 L555.0,995.0" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="434.5" y="987.1" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">10. Publishes ShipmentDelivered</text>
+<text x="434.5" y="987.1" font-size="11.0" fill="#111111" text-anchor="middle">10. Publishes ShipmentDelivered</text>
+<path d="M825.0,658.3 L1000.0,650.0" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="912.5" y="644.2" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Reads each event as it lands</text>
+<text x="912.5" y="644.2" font-size="11.0" fill="#111111" text-anchor="middle">Reads each event as it lands</text>
+<path d="M1105.0,590.0 L1105.0,125.0 L310.0,125.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="707.5" y="106.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Emails the customer after each step</text>
+<text x="707.5" y="106.9" font-size="11.0" fill="#111111" text-anchor="middle">Emails the customer after each step</text>
+<text x="707.5" y="119.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[email]</text>
+<text x="707.5" y="119.6" font-size="10.0" fill="#555555" text-anchor="middle">[email]</text>
+<rect x="60" y="1095" width="1016" height="70" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="70" y="1112" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="70" y="1121" width="26" height="13" rx="3" fill="#e7effa" stroke="#1f4e8c" stroke-width="1.5"/>
+<text x="104" y="1132" font-size="11" fill="#333333">person</text>
+<rect x="70" y="1141" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="104" y="1152" font-size="11" fill="#333333">container</text>
+<rect x="320" y="1121" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="354" y="1132" font-size="11" fill="#333333">container: queue / topic</text>
+<rect x="320" y="1141" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="354" y="1152" font-size="11" fill="#333333">software system boundary</text>
+<rect x="570" y="1121" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="604" y="1132" font-size="11" fill="#333333">group boundary</text>
+<path d="M570,1148 L594,1148" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="604" y="1152" font-size="11" fill="#333333">synchronous</text>
+<path d="M820,1128 L844,1128" stroke="#555555" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="854" y="1132" font-size="11" fill="#333333">asynchronous (Kafka)</text>
+</svg>

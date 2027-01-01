@@ -12,11 +12,22 @@ if [[ ${#specs[@]} -eq 0 ]]; then
 fi
 export PYTHONPATH="$PWD/scripts${PYTHONPATH:+:$PYTHONPATH}"
 export PYTHONDONTWRITEBYTECODE=1
+# emit() returns C4 layout warnings (text overflow, off-canvas boxes, labels on
+# a box or on another label). A spec that emits any of them fails the build.
 for spec in "${specs[@]}"; do
     python3 -c "
 import runpy, sys, generate_diagram
 generate_diagram.OUT = 'diagrams'
+warns = []
+real_emit = generate_diagram.emit
+def checked_emit(*a, **kw):
+    w = real_emit(*a, **kw) or []
+    warns.extend(w)
+    return w
+generate_diagram.emit = checked_emit
 runpy.run_path(sys.argv[1], run_name='__main__')
+if warns:
+    sys.exit(f'build-diagrams: {sys.argv[1]}: {len(warns)} layout warning(s)')
 " "$spec"
 done
 echo "build-diagrams: ${#specs[@]} spec(s) built"

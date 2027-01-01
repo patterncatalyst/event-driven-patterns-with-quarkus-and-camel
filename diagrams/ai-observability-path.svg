@@ -1,44 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 690" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
 <defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
-<rect x="660" y="60" width="320" height="350" rx="12" fill="#fafafa" stroke="#ddd"/>
-<text x="672" y="80" font-size="12" font-weight="700" fill="#888">otel-lgtm</text>
-<rect x="40" y="90" width="240" height="80" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="160.0" y="120.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">batch-worker pods</text>
-<text x="160.0" y="137.5" font-size="11.5" fill="#555555" text-anchor="middle">TRACEPARENT in the environment</text>
-<text x="160.0" y="152.5" font-size="11.5" fill="#555555" text-anchor="middle">OTLP push at exit</text>
-<rect x="40" y="200" width="240" height="80" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
-<text x="160.0" y="230.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">batch-runner</text>
-<text x="160.0" y="247.5" font-size="11.5" fill="#555555" text-anchor="middle">run and route spans</text>
-<text x="160.0" y="262.5" font-size="11.5" fill="#555555" text-anchor="middle">step metrics</text>
-<rect x="40" y="310" width="240" height="80" rx="9" fill="#f4f4f4" stroke="#888888" stroke-width="1.5"/>
-<text x="160.0" y="340.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Kueue controller</text>
-<text x="160.0" y="357.5" font-size="11.5" fill="#555555" text-anchor="middle">metrics over HTTPS :8443</text>
-<text x="160.0" y="372.5" font-size="11.5" fill="#555555" text-anchor="middle">bearer token required</text>
-<rect x="360" y="170" width="240" height="120" rx="9" fill="#eef4fb" stroke="#2f6db5" stroke-width="2"/>
-<text x="480.0" y="213.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">OpenTelemetry Collector</text>
-<text x="480.0" y="230.0" font-size="11.5" fill="#555555" text-anchor="middle">OTLP receiver</text>
-<text x="480.0" y="245.0" font-size="11.5" fill="#555555" text-anchor="middle">scrape of Kueue with the</text>
-<text x="480.0" y="260.0" font-size="11.5" fill="#555555" text-anchor="middle">token, certificate not checked</text>
-<rect x="680" y="100" width="280" height="55" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="820.0" y="125.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Tempo</text>
-<text x="820.0" y="142.5" font-size="11.5" fill="#555555" text-anchor="middle">one trace per run</text>
-<rect x="680" y="175" width="280" height="55" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="820.0" y="200.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Loki</text>
-<text x="820.0" y="217.5" font-size="11.5" fill="#555555" text-anchor="middle">logs with trace ids</text>
-<rect x="680" y="250" width="280" height="55" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="820.0" y="275.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Prometheus metrics</text>
-<text x="820.0" y="292.5" font-size="11.5" fill="#555555" text-anchor="middle">runner and Kueue series</text>
-<rect x="680" y="330" width="280" height="60" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="820.0" y="358.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Grafana</text>
-<text x="820.0" y="375.0" font-size="11.5" fill="#555555" text-anchor="middle">dashboard edp-batch</text>
-<path d="M280,130 L360,200" fill="none" stroke="#b8650a" stroke-width="2" marker-end="url(#am)"/>
-<path d="M280,240 L360,235" fill="none" stroke="#b8650a" stroke-width="2" marker-end="url(#am)"/>
-<path d="M360,265 L280,340" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
-<text x="320.0" y="312.5" font-size="11" fill="#ffffff" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">scrape</text>
-<text x="320.0" y="312.5" font-size="11" fill="#555" text-anchor="middle">scrape</text>
-<path d="M600,195 L680,127" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<path d="M600,230 L680,202" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<path d="M600,265 L680,277" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<path d="M820,305 L820,330" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<text x="500" y="30" font-size="15" fill="#444444" text-anchor="middle" font-weight="700">Pods that live seconds cannot be scraped, so the runner reports for them</text>
+<text x="620.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Container diagram: observing a batch run</text>
+<text x="620.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">pods that live seconds cannot be scraped, so they push at exit and the runner reports for them</text>
+<rect x="450" y="80" width="765" height="500" rx="8" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="462" y="99" font-size="12.5" font-weight="700" fill="#333333">otel-lgtm pod</text>
+<rect x="40" y="90" width="240" height="110" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="160.0" y="119.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">batch-worker pods</text>
+<text x="160.0" y="134.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Quarkus, Camel, Kubernetes</text>
+<text x="160.0" y="148.0" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">Job]</text>
+<text x="160.0" y="166.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Live seconds; read TRACEPARENT from</text>
+<text x="160.0" y="180.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">the environment</text>
+<rect x="40" y="270" width="240" height="110" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="160.0" y="306.6" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">batch-runner</text>
+<text x="160.0" y="321.2" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Quarkus, Camel]</text>
+<text x="160.0" y="339.3" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">One span per run; step metrics for</text>
+<text x="160.0" y="353.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">every Job</text>
+<rect x="40" y="450" width="240" height="110" rx="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/>
+<text x="160.0" y="486.6" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Kueue controller</text>
+<text x="160.0" y="501.2" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[External Container: Kueue]</text>
+<text x="160.0" y="519.3" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Metrics over HTTPS on port 8443,</text>
+<text x="160.0" y="533.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">bearer token required</text>
+<rect x="480" y="250" width="220" height="150" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="590.0" y="292.6" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">OpenTelemetry Collector</text>
+<text x="590.0" y="307.2" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: OTLP and prometheus</text>
+<text x="590.0" y="320.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">receivers]</text>
+<text x="590.0" y="339.0" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Scrapes Kueue with the lgtm</text>
+<text x="590.0" y="353.3" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">service-account token; certificate</text>
+<text x="590.0" y="367.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">not checked</text>
+<path d="M800,129 L800,196 A85.0,9 0 0 0 970,196 L970,129 A85.0,9 0 0 0 800,129 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M800,129 A85.0,9 0 0 0 970,129" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="885.0" y="152.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Tempo</text>
+<text x="885.0" y="166.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: trace store]</text>
+<text x="885.0" y="185.0" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">One trace per run</text>
+<path d="M800,291 L800,358 A85.0,9 0 0 0 970,358 L970,291 A85.0,9 0 0 0 800,291 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M800,291 A85.0,9 0 0 0 970,291" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="885.0" y="314.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Loki</text>
+<text x="885.0" y="328.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: log store]</text>
+<text x="885.0" y="346.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Logs with trace ids</text>
+<path d="M800,454 L800,521 A85.0,9 0 0 0 970,521 L970,454 A85.0,9 0 0 0 800,454 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M800,454 A85.0,9 0 0 0 970,454" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="885.0" y="477.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Prometheus</text>
+<text x="885.0" y="491.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: metric store]</text>
+<text x="885.0" y="509.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Runner and Kueue series</text>
+<rect x="1045" y="270" width="155" height="110" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="1122.5" y="313.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Grafana</text>
+<text x="1122.5" y="328.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: dashboards]</text>
+<text x="1122.5" y="346.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Dashboard edp-batch</text>
+<path d="M80.0,270.0 L80.0,200.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="172.0" y="232.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Creates Jobs with TRACEPARENT</text>
+<text x="172.0" y="232.9" font-size="11.0" fill="#111111" text-anchor="middle">Creates Jobs with TRACEPARENT</text>
+<text x="172.0" y="245.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[Kubernetes API]</text>
+<text x="172.0" y="245.6" font-size="10.0" fill="#555555" text-anchor="middle">[Kubernetes API]</text>
+<path d="M280.0,145.0 L590.0,145.0 L590.0,250.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="373.0" y="124.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Pushes at exit</text>
+<text x="373.0" y="124.9" font-size="11.0" fill="#111111" text-anchor="middle">Pushes at exit</text>
+<text x="373.0" y="137.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[OTLP, traces and logs]</text>
+<text x="373.0" y="137.6" font-size="10.0" fill="#555555" text-anchor="middle">[OTLP, traces and logs]</text>
+<path d="M280.0,325.0 L480.0,325.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="364.0" y="306.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Pushes spans, logs, metrics</text>
+<text x="364.0" y="306.9" font-size="11.0" fill="#111111" text-anchor="middle">Pushes spans, logs, metrics</text>
+<text x="364.0" y="319.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[OTLP, http/protobuf]</text>
+<text x="364.0" y="319.6" font-size="10.0" fill="#555555" text-anchor="middle">[OTLP, http/protobuf]</text>
+<path d="M480.0,371.0 L280.0,454.8" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="360.0" y="369.2" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Scrapes</text>
+<text x="360.0" y="369.2" font-size="11.0" fill="#111111" text-anchor="middle">Scrapes</text>
+<text x="360.0" y="381.9" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTPS :8443, bearer token]</text>
+<text x="360.0" y="381.9" font-size="10.0" fill="#555555" text-anchor="middle">[HTTPS :8443, bearer token]</text>
+<path d="M700.0,264.4 L807.8,205.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="745.9" y="208.8" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Writes traces</text>
+<text x="745.9" y="208.8" font-size="11.0" fill="#111111" text-anchor="middle">Writes traces</text>
+<path d="M700.0,324.8 L800.0,324.6" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="750.0" y="316.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Writes logs</text>
+<text x="750.0" y="316.9" font-size="11.0" fill="#111111" text-anchor="middle">Writes logs</text>
+<path d="M700.0,385.6 L807.8,445.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="753.9" y="383.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Writes metrics</text>
+<text x="753.9" y="383.4" font-size="11.0" fill="#111111" text-anchor="middle">Writes metrics</text>
+<path d="M1045.0,272.0 L947.1,205.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="964.1" y="248.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Queries</text>
+<text x="964.1" y="248.6" font-size="11.0" fill="#111111" text-anchor="middle">Queries</text>
+<path d="M1045.0,324.8 L970.0,324.7" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1007.5" y="316.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Queries</text>
+<text x="1007.5" y="316.9" font-size="11.0" fill="#111111" text-anchor="middle">Queries</text>
+<path d="M1045.0,378.0 L947.1,445.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="964.1" y="409.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Queries</text>
+<text x="964.1" y="409.6" font-size="11.0" fill="#111111" text-anchor="middle">Queries</text>
+<rect x="40" y="605" width="896" height="70" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="50" y="622" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="50" y="631" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="84" y="642" font-size="11" fill="#333333">container</text>
+<rect x="50" y="651" width="26" height="13" rx="3" fill="#f4f4f4" stroke="#888888" stroke-width="1.5"/>
+<text x="84" y="662" font-size="11" fill="#333333">external container</text>
+<rect x="270" y="631" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="304" y="642" font-size="11" fill="#333333">container: data store</text>
+<rect x="270" y="651" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="304" y="662" font-size="11" fill="#333333">group boundary</text>
+<path d="M490,638 L514,638" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="524" y="642" font-size="11" fill="#333333">relationship</text>
 </svg>

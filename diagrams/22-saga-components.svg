@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 860" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
+<text x="720.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Component diagram: order-service holding a choreographed saga</text>
+<text x="720.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">replies and the deadline sweep move one saga row; every outgoing event leaves through the outbox</text>
+<rect x="330" y="80" width="668" height="490" rx="8" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="342" y="99" font-size="12.5" font-weight="700" fill="#333333">order-service</text>
+<text x="342" y="114" font-size="10.5" fill="#666666">[Container: Quarkus]</text>
+<path d="M30,170 L280,170 A10,31.0 0 0 1 280,232 L30,232 A10,31.0 0 0 1 30,170 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M280,170 A10,31.0 0 0 0 280,232" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="151.0" y="198.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.inventory.reserved</text>
+<text x="151.0" y="213.5" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<path d="M30,252 L280,252 A10,31.0 0 0 1 280,314 L30,314 A10,31.0 0 0 1 30,252 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M280,252 A10,31.0 0 0 0 280,314" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="151.0" y="280.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.inventory.insufficient</text>
+<text x="151.0" y="295.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<path d="M30,334 L280,334 A10,31.0 0 0 1 280,396 L30,396 A10,31.0 0 0 1 30,334 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M280,334 A10,31.0 0 0 0 280,396" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="151.0" y="362.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.payments.processed</text>
+<text x="151.0" y="377.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<path d="M30,416 L280,416 A10,31.0 0 0 1 280,478 L30,478 A10,31.0 0 0 1 30,416 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M280,416 A10,31.0 0 0 0 280,478" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="151.0" y="444.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.payments.failed</text>
+<text x="151.0" y="459.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<rect x="740" y="130" width="240" height="105" rx="9" fill="#ffffff" stroke="#e8870c" stroke-width="2"/>
+<text x="860.0" y="171.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">OrderResource</text>
+<text x="860.0" y="185.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Component: Quarkus REST]</text>
+<text x="860.0" y="204.0" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">POST /orders and GET /orders/{id}</text>
+<rect x="420" y="280" width="200" height="115" rx="9" fill="#ffffff" stroke="#e8870c" stroke-width="2"/>
+<text x="520.0" y="312.3" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">SagaListener</text>
+<text x="520.0" y="326.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Component: SmallRye Reactive</text>
+<text x="520.0" y="340.5" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">Messaging]</text>
+<text x="520.0" y="358.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">One @Incoming method per reply</text>
+<text x="520.0" y="372.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">topic</text>
+<rect x="740" y="280" width="240" height="115" rx="9" fill="#ffffff" stroke="#e8870c" stroke-width="2"/>
+<text x="860.0" y="319.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">SagaService</text>
+<text x="860.0" y="333.7" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Component: CDI bean, @Transactional]</text>
+<text x="860.0" y="351.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Each transition is a conditional</text>
+<text x="860.0" y="366.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">update on the saga state</text>
+<rect x="420" y="440" width="200" height="105" rx="9" fill="#ffffff" stroke="#e8870c" stroke-width="2"/>
+<text x="520.0" y="474.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">SagaSweeper</text>
+<text x="520.0" y="488.7" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Component: Quarkus scheduler]</text>
+<text x="520.0" y="506.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Every second, cancels sagas</text>
+<text x="520.0" y="521.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">past their deadline</text>
+<path d="M1170,284 L1170,391 A120.0,9 0 0 0 1410,391 L1410,284 A120.0,9 0 0 0 1170,284 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M1170,284 A120.0,9 0 0 0 1410,284" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="1290.0" y="320.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">orders schema</text>
+<text x="1290.0" y="334.7" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: PostgreSQL]</text>
+<text x="1290.0" y="352.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">orders, order_saga, inbox,</text>
+<text x="1290.0" y="367.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">outboxevent</text>
+<rect x="1180" y="480" width="220" height="95" rx="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/>
+<text x="1290.0" y="518.6" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Kafka Connect</text>
+<text x="1290.0" y="533.1" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[External Container: Debezium,</text>
+<text x="1290.0" y="546.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">EventRouter]</text>
+<path d="M890,650 L1100,650 A10,31.0 0 0 1 1100,712 L890,712 A10,31.0 0 0 1 890,650 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M1100,650 A10,31.0 0 0 0 1100,712" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="991.0" y="678.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.orders.placed</text>
+<text x="991.0" y="693.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<path d="M1180,650 L1400,650 A10,31.0 0 0 1 1400,712 L1180,712 A10,31.0 0 0 1 1180,650 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M1400,650 A10,31.0 0 0 0 1400,712" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="1286.0" y="678.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.orders.cancelled</text>
+<text x="1286.0" y="693.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<path d="M272.3,232.0 L453.8,280.0" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="381.2" y="244.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Consumes</text>
+<text x="381.2" y="244.9" font-size="11.0" fill="#111111" text-anchor="middle">Consumes</text>
+<path d="M290.0,298.0 L420.0,312.4" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="359.0" y="295.3" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Consumes</text>
+<text x="359.0" y="295.3" font-size="11.0" fill="#111111" text-anchor="middle">Consumes</text>
+<path d="M290.0,360.0 L420.0,355.2" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="359.0" y="349.7" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Consumes</text>
+<text x="359.0" y="349.7" font-size="11.0" fill="#111111" text-anchor="middle">Consumes</text>
+<path d="M290.0,421.3 L428.1,395.0" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="363.0" y="428.3" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Consumes</text>
+<text x="363.0" y="428.3" font-size="11.0" fill="#111111" text-anchor="middle">Consumes</text>
+<path d="M860.0,235.0 L860.0,280.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="816.0" y="261.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Calls place()</text>
+<text x="816.0" y="261.6" font-size="11.0" fill="#111111" text-anchor="middle">Calls place()</text>
+<path d="M620.0,337.5 L740.0,337.5" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="680.0" y="329.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Hands each reply</text>
+<text x="680.0" y="329.6" font-size="11.0" fill="#111111" text-anchor="middle">Hands each reply</text>
+<path d="M620.0,446.9 L740.0,392.2" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="680.0" y="391.7" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Calls expire()</text>
+<text x="680.0" y="391.7" font-size="11.0" fill="#111111" text-anchor="middle">Calls expire()</text>
+<path d="M980.0,225.8 L1170.0,294.2" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1075.0" y="217.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Reads order and saga</text>
+<text x="1075.0" y="217.9" font-size="11.0" fill="#111111" text-anchor="middle">Reads order and saga</text>
+<text x="1075.0" y="230.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[Panache]</text>
+<text x="1075.0" y="230.6" font-size="10.0" fill="#555555" text-anchor="middle">[Panache]</text>
+<path d="M980.0,337.5 L1170.0,337.5" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1083.0" y="353.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Writes saga, inbox, outbox</text>
+<text x="1083.0" y="353.4" font-size="11.0" fill="#111111" text-anchor="middle">Writes saga, inbox, outbox</text>
+<text x="1083.0" y="366.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[one transaction]</text>
+<text x="1083.0" y="366.1" font-size="10.0" fill="#555555" text-anchor="middle">[one transaction]</text>
+<path d="M1290.0,480.0 L1290.0,400.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1210.0" y="437.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Tails outboxevent inserts</text>
+<text x="1210.0" y="437.9" font-size="11.0" fill="#111111" text-anchor="middle">Tails outboxevent inserts</text>
+<text x="1210.0" y="450.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[WAL]</text>
+<text x="1210.0" y="450.6" font-size="10.0" fill="#555555" text-anchor="middle">[WAL]</text>
+<path d="M1198.7,575.0 L1054.6,650.0" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="1114.6" y="600.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Routes</text>
+<text x="1114.6" y="600.6" font-size="11.0" fill="#111111" text-anchor="middle">Routes</text>
+<path d="M1290.0,575.0 L1290.0,650.0" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="1266.0" y="616.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Routes</text>
+<text x="1266.0" y="616.6" font-size="11.0" fill="#111111" text-anchor="middle">Routes</text>
+<rect x="30" y="760" width="1296" height="70" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="40" y="777" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="40" y="786" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="74" y="797" font-size="11" fill="#333333">container: queue / topic</text>
+<rect x="40" y="806" width="26" height="13" rx="3" fill="#ffffff" stroke="#e8870c" stroke-width="1.5"/>
+<text x="74" y="817" font-size="11" fill="#333333">component</text>
+<rect x="360" y="786" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="394" y="797" font-size="11" fill="#333333">container: data store</text>
+<rect x="360" y="806" width="26" height="13" rx="3" fill="#f4f4f4" stroke="#888888" stroke-width="1.5"/>
+<text x="394" y="817" font-size="11" fill="#333333">external container</text>
+<rect x="680" y="786" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="714" y="797" font-size="11" fill="#333333">container boundary</text>
+<path d="M680,813 L704,813" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="714" y="817" font-size="11" fill="#333333">relationship (synchronous)</text>
+<path d="M1000,793 L1024,793" stroke="#555555" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="1034" y="797" font-size="11" fill="#333333">asynchronous (Kafka)</text>
+</svg>

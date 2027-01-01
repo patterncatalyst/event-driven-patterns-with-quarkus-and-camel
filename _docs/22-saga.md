@@ -50,6 +50,8 @@ The pivot is the step after which the saga goes forward or ends. Everything befo
 
 ### How Quarkus and Camel model it
 
+{% include excalidraw.html file="22-saga-components" alt="Inside order-service, SagaListener consumes the four reply topics, SagaSweeper runs every second and OrderResource takes new orders; all three call SagaService, which writes the saga row, the inbox and the outbox in one transaction. Kafka Connect tails the outbox and routes rows to edp.orders.placed and edp.orders.cancelled" caption="Figure 22.2: Replies, the deadline sweep and new orders all go through one bean that owns the saga row" %}
+
 Each service owns its tables and writes its event through `debezium-quarkus-outbox` in the same transaction as the state change. One Debezium connector reads the three outbox tables and routes each row to the topic named in its `topic` column. The six topics are created with one partition each, because a topic the connector creates gets the broker default of three, and the replies of one order have to arrive in the order they were written.
 
 `order-service` holds the saga. Each reply is a method on a bean that moves one row of `order_saga`:
@@ -118,7 +120,7 @@ void sweep() {
 
 The sweeper runs every second, so a saga is cancelled between 0.6 and 1.7 seconds after its deadline. The timeout itself is a business decision. A short one cancels orders that were about to be paid. A long one keeps stock reserved for a customer whose payment never comes.
 
-{% include excalidraw.html file="22-timeout-and-late-reply" alt="With payment-service stopped, an order is reserved and waits with a deadline, the sweeper cancels it at the deadline, inventory releases the stock, and when payment-service returns it reads the cancellation and refuses the reservation; a dashed branch shows the payment taken when the check is off" caption="Figure 22.2: The saga gives up at its deadline, and the participant that returns must not act on the old reservation" %}
+{% include excalidraw.html file="22-timeout-and-late-reply" alt="With payment-service stopped, an order is reserved and waits with a deadline, the sweeper cancels it at the deadline, inventory releases the stock, and when payment-service returns it reads the cancellation and refuses the reservation; a dashed branch shows the payment taken when the check is off" caption="Figure 22.3: The saga gives up at its deadline, and the participant that returns must not act on the old reservation" %}
 
 The hazard is the third case. `payment-service` was down for the whole timeout. The saga cancelled, inventory released the stock, and now the participant restarts to find an `InventoryReserved` waiting. Taking the payment would charge a customer for an order that no longer exists and goods that are back on the shelf.
 
@@ -132,7 +134,7 @@ The limit of the lock is in what it knows. It protects against a payment that st
 
 Choreography has no coordinator, and the flow still has to be answerable: where is this order, and until when does it wait? One service holds that and nothing else does. `order_saga` is a row per order with its state, its deadline and a version:
 
-{% include excalidraw.html file="22-saga-state-machine" alt="AWAITING_STOCK moves to AWAITING_PAYMENT on InventoryReserved, AWAITING_PAYMENT moves to COMPLETED on PaymentProcessed, and both waiting states move to CANCELLED on a failure or the deadline; every edge is an update guarded by the current state" caption="Figure 22.3: The saga state is one row, and every transition is a conditional update on it" %}
+{% include excalidraw.html file="22-saga-state-machine" alt="AWAITING_STOCK moves to AWAITING_PAYMENT on InventoryReserved, AWAITING_PAYMENT moves to COMPLETED on PaymentProcessed, and both waiting states move to CANCELLED on a failure or the deadline; every edge is an update guarded by the current state" caption="Figure 22.4: The saga state is one row, and every transition is a conditional update on it" %}
 
 Every transition is `UPDATE order_saga SET state = new WHERE state = expected`. A payment reply and the sweeper can arrive in the same instant for the same saga, and exactly one of them updates a row. The other updates none and changes nothing, so a late `PaymentProcessed` for a cancelled order is logged and ignored. The winner writes its event in the same transaction, and `SKIP LOCKED` leaves a saga that a reply is deciding to that reply.
 

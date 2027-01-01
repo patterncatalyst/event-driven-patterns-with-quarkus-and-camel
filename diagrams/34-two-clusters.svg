@@ -1,50 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 780" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
 <defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
-<rect x="20" y="60" width="270" height="300" rx="12" fill="#f6f8fa" stroke="#ddd"/>
-<text x="32" y="80" font-size="12" font-weight="700" fill="#888">Cluster edp (source)</text>
-<rect x="365" y="60" width="270" height="300" rx="12" fill="#fff8ef" stroke="#ddd"/>
-<text x="377" y="80" font-size="12" font-weight="700" fill="#888">MirrorMaker 2 workers</text>
-<rect x="710" y="60" width="270" height="300" rx="12" fill="#f6f8fa" stroke="#ddd"/>
-<text x="722" y="80" font-size="12" font-weight="700" fill="#888">Cluster edp-dr (target)</text>
-<rect x="40" y="100" width="230" height="60" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="155.0" y="128.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.orders.placed</text>
-<text x="155.0" y="145.0" font-size="11.5" fill="#555555" text-anchor="middle">3 partitions</text>
-<rect x="40" y="190" width="230" height="60" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="155.0" y="218.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">group notification-service</text>
-<text x="155.0" y="235.0" font-size="11.5" fill="#555555" text-anchor="middle">committed offsets</text>
-<rect x="40" y="280" width="230" height="60" rx="9" fill="#ffffff" stroke="#999999" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="155.0" y="308.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">mm2-offset-syncs</text>
-<text x="155.0" y="325.0" font-size="11.5" fill="#555555" text-anchor="middle">.edp-dr.internal</text>
-<rect x="385" y="100" width="230" height="70" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
-<text x="500.0" y="125.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">MirrorSourceConnector</text>
-<text x="500.0" y="142.5" font-size="11.5" fill="#555555" text-anchor="middle">copies records, keeps names</text>
-<text x="500.0" y="157.5" font-size="11.5" fill="#555555" text-anchor="middle">IdentityReplicationPolicy</text>
-<rect x="385" y="230" width="230" height="70" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
-<text x="500.0" y="255.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">MirrorCheckpointConnector</text>
-<text x="500.0" y="272.5" font-size="11.5" fill="#555555" text-anchor="middle">translates group offsets</text>
-<text x="500.0" y="287.5" font-size="11.5" fill="#555555" text-anchor="middle">sync.group.offsets.enabled</text>
-<rect x="730" y="100" width="230" height="60" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="845.0" y="128.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.orders.placed</text>
-<text x="845.0" y="145.0" font-size="11.5" fill="#555555" text-anchor="middle">same name, same offsets</text>
-<rect x="730" y="190" width="230" height="60" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="845.0" y="218.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">group notification-service</text>
-<text x="845.0" y="235.0" font-size="11.5" fill="#555555" text-anchor="middle">written by the connector</text>
-<rect x="730" y="280" width="230" height="60" rx="9" fill="#ffffff" stroke="#999999" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="845.0" y="315.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.checkpoints.internal</text>
-<path d="M270,130 L385,130" fill="none" stroke="#b8650a" stroke-width="2" marker-end="url(#am)"/>
-<text x="333.5" y="120.0" font-size="11" fill="#ffffff" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">reads</text>
-<text x="333.5" y="120.0" font-size="11" fill="#b8650a" text-anchor="middle">reads</text>
-<path d="M615,130 L730,130" fill="none" stroke="#b8650a" stroke-width="2" marker-end="url(#am)"/>
-<text x="678.5" y="120.0" font-size="11" fill="#ffffff" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">writes</text>
-<text x="678.5" y="120.0" font-size="11" fill="#b8650a" text-anchor="middle">writes</text>
-<path d="M270,310 L385,270" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
-<text x="333.5" y="312.0" font-size="11" fill="#ffffff" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">offset syncs</text>
-<text x="333.5" y="312.0" font-size="11" fill="#555" text-anchor="middle">offset syncs</text>
-<path d="M270,220 L385,250" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
-<path d="M615,270 L730,220" fill="none" stroke="#b8650a" stroke-width="2" marker-end="url(#am)"/>
-<text x="678.5" y="263.0" font-size="11" fill="#ffffff" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">sets</text>
-<text x="678.5" y="263.0" font-size="11" fill="#b8650a" text-anchor="middle">sets</text>
-<path d="M615,285 L730,305" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
-<text x="500" y="30" font-size="15" fill="#444444" text-anchor="middle" font-weight="700">One direction: edp to edp-dr, with the same topic names on both sides</text>
-<text x="500" y="395" font-size="12" fill="#555555" text-anchor="middle">The offset-syncs topic stays on the source by default; the checkpoints topic is on the target</text>
+<text x="640.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Deployment diagram: two Kafka clusters and MirrorMaker 2</text>
+<text x="640.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">one direction, edp to edp-dr, with the same topic names on both sides</text>
+<rect x="20" y="70" width="1240" height="600" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="32" y="89" font-size="12.5" font-weight="700" fill="#333333">minikube profile edp</text>
+<text x="32" y="104" font-size="10.5" fill="#666666">[Deployment Node: Kubernetes]</text>
+<rect x="40" y="120" width="1200" height="530" rx="8" fill="#f4f7fb" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="52" y="139" font-size="12.5" font-weight="700" fill="#333333">edp-kafka</text>
+<text x="52" y="154" font-size="10.5" fill="#666666">[Deployment Node: Namespace]</text>
+<rect x="60" y="170" width="300" height="460" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="72" y="189" font-size="12.5" font-weight="700" fill="#333333">edp (source)</text>
+<text x="72" y="204" font-size="10.5" fill="#666666">[Deployment Node: Strimzi Kafka, two node pools]</text>
+<rect x="490" y="170" width="300" height="460" rx="8" fill="#fff8ef" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="502" y="189" font-size="12.5" font-weight="700" fill="#333333">edp-mm2</text>
+<text x="502" y="204" font-size="10.5" fill="#666666">[Deployment Node: KafkaMirrorMaker2, 1 replica]</text>
+<rect x="920" y="170" width="300" height="460" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="932" y="189" font-size="12.5" font-weight="700" fill="#333333">edp-dr (target)</text>
+<text x="932" y="204" font-size="10.5" fill="#666666">[Deployment Node: Strimzi Kafka, dual-role node]</text>
+<path d="M90,235 L330,235 A10,37.5 0 0 1 330,310 L90,310 A10,37.5 0 0 1 90,235 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M330,235 A10,37.5 0 0 0 330,310" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="206.0" y="270.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.orders.placed</text>
+<text x="206.0" y="284.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic, 3 partitions]</text>
+<path d="M90,360 L330,360 A10,37.5 0 0 1 330,435 L90,435 A10,37.5 0 0 1 90,360 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M330,360 A10,37.5 0 0 0 330,435" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="206.0" y="386.6" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">mm2-offset-syncs.edp-dr.</text>
+<text x="206.0" y="404.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">internal</text>
+<text x="206.0" y="418.7" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<path d="M80,499 L80,591 A130.0,9 0 0 0 340,591 L340,499 A130.0,9 0 0 0 80,499 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M80,499 A130.0,9 0 0 0 340,499" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="210.0" y="534.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">notification-service</text>
+<text x="210.0" y="549.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: consumer group]</text>
+<text x="210.0" y="567.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Committed offsets on edp</text>
+<rect x="510" y="235" width="260" height="120" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="640.0" y="276.6" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">MirrorSourceConnector</text>
+<text x="640.0" y="291.2" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka Connect]</text>
+<text x="640.0" y="309.3" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Copies the edp.* topics under the same</text>
+<text x="640.0" y="323.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">names (IdentityReplicationPolicy)</text>
+<rect x="510" y="445" width="260" height="140" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="640.0" y="489.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">MirrorCheckpointConnector</text>
+<text x="640.0" y="504.0" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka Connect]</text>
+<text x="640.0" y="522.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Translates group offsets and, with</text>
+<text x="640.0" y="536.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">sync.group.offsets.enabled, applies them</text>
+<text x="640.0" y="550.7" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">on edp-dr</text>
+<path d="M950,235 L1190,235 A10,37.5 0 0 1 1190,310 L950,310 A10,37.5 0 0 1 950,235 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M1190,235 A10,37.5 0 0 0 1190,310" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="1066.0" y="270.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.orders.placed</text>
+<text x="1066.0" y="284.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic, same name]</text>
+<path d="M950,360 L1190,360 A10,37.5 0 0 1 1190,435 L950,435 A10,37.5 0 0 1 950,360 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M1190,360 A10,37.5 0 0 0 1190,435" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="1066.0" y="395.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.checkpoints.internal</text>
+<text x="1066.0" y="409.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<path d="M940,499 L940,591 A130.0,9 0 0 0 1200,591 L1200,499 A130.0,9 0 0 0 940,499 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M940,499 A130.0,9 0 0 0 1200,499" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="1070.0" y="534.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">notification-service</text>
+<text x="1070.0" y="549.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: consumer group]</text>
+<text x="1070.0" y="567.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Offsets written by the connector</text>
+<path d="M510.0,274.2 L340.0,273.3" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="425.0" y="263.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Reads records</text>
+<text x="425.0" y="263.9" font-size="11.0" fill="#111111" text-anchor="middle">Reads records</text>
+<path d="M770.0,274.2 L940.0,273.3" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="855.0" y="263.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Writes records</text>
+<text x="855.0" y="263.9" font-size="11.0" fill="#111111" text-anchor="middle">Writes records</text>
+<path d="M510.0,346.9 L340.0,375.6" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="425.0" y="343.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Emits offset syncs</text>
+<text x="425.0" y="343.4" font-size="11.0" fill="#111111" text-anchor="middle">Emits offset syncs</text>
+<path d="M510.0,458.5 L340.0,424.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="425.0" y="463.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Reads syncs</text>
+<text x="425.0" y="463.4" font-size="11.0" fill="#111111" text-anchor="middle">Reads syncs</text>
+<path d="M510.0,545.0 L340.0,545.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="425.0" y="565.1" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Reads group offsets</text>
+<text x="425.0" y="565.1" font-size="11.0" fill="#111111" text-anchor="middle">Reads group offsets</text>
+<path d="M770.0,458.5 L940.0,424.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="855.0" y="463.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Writes checkpoints</text>
+<text x="855.0" y="463.4" font-size="11.0" fill="#111111" text-anchor="middle">Writes checkpoints</text>
+<path d="M770.0,545.0 L940.0,545.0" fill="none" stroke="#b8650a" stroke-width="1.8" marker-end="url(#am)"/>
+<text x="855.0" y="565.1" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Applies offsets</text>
+<text x="855.0" y="565.1" font-size="11.0" fill="#111111" text-anchor="middle">Applies offsets</text>
+<rect x="30" y="690" width="916" height="70" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="40" y="707" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="40" y="716" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="74" y="727" font-size="11" fill="#333333">container: queue / topic</text>
+<rect x="40" y="736" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="74" y="747" font-size="11" fill="#333333">container: data store</text>
+<rect x="340" y="716" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="374" y="727" font-size="11" fill="#333333">container</text>
+<rect x="340" y="736" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3"/>
+<text x="374" y="747" font-size="11" fill="#333333">deployment node boundary</text>
+<path d="M640,723 L664,723" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="674" y="727" font-size="11" fill="#333333">relationship (synchronous)</text>
 </svg>

@@ -40,6 +40,8 @@ Two relays are common. A polling publisher queries the outbox table on a schedul
 
 ### How Quarkus and Camel model it
 
+{% include excalidraw.html file="08-outbox-components" alt="Inside order-service, OrderResource calls OrderService, which inserts the order into orders.orders and the event row into orders.outboxevent; Kafka Connect tails the outbox inserts and routes them to edp.orders.placed. The two dual-write routes call the same save method and publish to edp.orders.placed themselves" caption="Figure 8.3: The outbox path publishes nothing from the service; only the comparison routes call Kafka directly" %}
+
 The write side is the Debezium Outbox extension for Quarkus. An event class implements `ExportedEvent`, and firing it as a CDI event inside a transaction inserts one row into the outbox table:
 
 ```java

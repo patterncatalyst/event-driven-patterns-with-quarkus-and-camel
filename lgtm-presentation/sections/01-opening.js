@@ -47,7 +47,7 @@ module.exports = function (lib) {
     "RUNNING EXAMPLE",
     "One shop, five services",
     "00-running-example",
-    "Order, inventory, payment and shipping joined by topics; notification reads every topic",
+    "Five services, a PostgreSQL schema each, joined by topic groups on Kafka; notification reads every topic",
     `Every example is a piece of one business: an online shop that sells and ships physical goods. Five services each own one step. Order owns the order and its lifecycle, inventory owns stock, payment owns payments, shipping owns shipments and the carrier choice, and notification tells the customer. They share no tables and react to events on Kafka. Each knows only the topics it reads and the topics it writes. Nine events carry the flow, and topic names follow edp, a domain and an event, with dots and hyphens only. Two patterns call the order service: event notification fetches the current order, and a claim check fetches a stored attachment.`,
   );
 
@@ -63,7 +63,7 @@ module.exports = function (lib) {
     "THE STACK",
     "One stack for every example",
     "00-compose-stack",
-    "curl posts to the service; Kafka, PostgreSQL, Connect and LGTM around it",
+    "Six containers on one Docker network, every port published on 127.0.0.1",
     `Every example runs on the same local stack: a Kafka broker, PostgreSQL with logical decoding enabled, Apicurio Registry, Kafka Connect with Debezium, and a Grafana LGTM container that receives traces, metrics and logs. An example adds its own Quarkus services on a shared network. Kafka is published on 9092 for the host and reached as kafka:9094 from containers, PostgreSQL on 5432, Apicurio on 8081, Connect on 8083 and Grafana on 3000. Prometheus is on 19090 because Cockpit, often enabled on Fedora and RHEL, holds 9090. Run one stack at a time: the services publish fixed host ports, so a second copy fails to bind them.`,
   );
 

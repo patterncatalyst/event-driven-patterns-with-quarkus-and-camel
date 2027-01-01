@@ -13,7 +13,7 @@ The outbox `order-service` has no Java, Containerfile or connector that is speci
 
 What differs is everything around the code. Operators arrive from catalogs instead of release files, the image is copied into a registry that the cluster already runs, and the platform assigns each pod its user.
 
-{% include excalidraw.html file="ah-crc-layout" alt="Two Subscriptions in the namespace edp-operators install Strimzi and CloudNativePG and watch the namespace edp, which holds Kafka, a PostgreSQL Cluster, Connect with an ImageStream, a connector and order-service behind a Route that curl reaches over verified HTTPS" caption="Figure H.1: Operators in one namespace, the workload in another" %}
+{% include excalidraw.html file="ah-crc-layout" alt="On the host, build-and-copy.sh pushes the order-service image by digest into the internal registry of OpenShift Local, install.sh subscribes the Strimzi and CloudNativePG operators in the namespace edp-operators, and curl posts to order-service over its Route; the operators reconcile the namespace edp, where order-service writes to the Cluster edp-pg and Connect tails its outbox and publishes to Kafka" caption="Figure H.1: Operators in one namespace, the workload in another" %}
 
 ## Learning objectives
 
