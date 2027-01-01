@@ -67,6 +67,9 @@ jobs:
       - name: Audit deck dependencies
         working-directory: lgtm-presentation
         run: npm audit --audit-level=low
+      - name: Figure PNGs were rendered from the current SVGs
+        working-directory: lgtm-presentation
+        run: ./render-png.sh --check-sources
       - name: Build the deck (figure and QR PNGs are committed)
         working-directory: lgtm-presentation
         run: node deck.js --out "$RUNNER_TEMP/deck.pptx"

@@ -254,6 +254,7 @@ PRD §14, decided:
 - The deck is generated: `lgtm-presentation/deck.js` plus `sections/NN-*.js` on pptxgenjs 4.0.1 (exact, lockfile committed). Code slides are read from `examples/` by line range with the first line asserted (common indentation stripped, at most 22 lines, 120 columns, 11 pt). Figures are the book's SVGs rendered to PNG by `render-png.sh`; a wrong figure is fixed in its spec. To change a slide: edit its section, `node deck.js`, `python3 scripts/deck_text.py --write`, and record it in `edits/`.
 - `text/` is the reviewable copy; CI rebuilds the deck and fails on drift (`deck_text.py --check --pptx`). `validate.py check_decks` enforces the stand-alone rule on slide text and notes (no chapter, appendix, part or example pointers, no positional or indirect pointers, no self-reference, the site only on the last slide), notes floors, no dashes, identifier case, `PatternCatalyst` metadata and host_ids rules over the pptx XML. Figure SVG text may not point at another chapter (`ad-*` exempt).
 - QR codes (segno 1.6.6) are decoded by zxing-cpp 3.1.1 to the exact site and hub URLs at render time.
+- r25: `render-png.sh` records each figure SVG's SHA-256 in `lgtm-presentation/png/sources.sha256`; CI runs `render-png.sh --check-sources`, so a spec changed without a deck re-render fails the build. The byte-level `--check` stays local because rendering depends on installed fonts.
 
 2026-11-18 (r16, Appendix I batch processing with Kueue):
 

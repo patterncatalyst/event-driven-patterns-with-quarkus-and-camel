@@ -21,7 +21,7 @@
 # teardown is "clean" when no compose container or volume of the project remains (compose), or the seconds
 # k8s_teardown reported (k8s); "LEFT ..." otherwise.
 set -uo pipefail
-cd "$(dirname "${BASH_SOURCE[0]}")/.."
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 ROOT="$PWD"
 shopt -s nullglob
 
@@ -74,7 +74,7 @@ fi
 # Each entry: <dir>[:<mode>]
 entries=()
 case "$group" in
-    compose) for d in examples/[0-2][0-9]-*/; do d="${d%/}"; d="${d#examples/}"; [[ "$d" < "28" ]] && entries+=("$d"); done ;;
+    compose) for d in examples/[0-2][0-9]-*/; do d="${d%/}"; d="${d#examples/}"; (( 10#${d%%-*} < 28 )) && entries+=("$d"); done ;;
     k8s) for d in examples/2[8-9]-*/ examples/3[0-9]-*/; do d="${d%/}"; entries+=("${d#examples/}"); done ;;
     k8s-appendix) entries=(ab-compose-to-kubernetes:k8s af-deploying-event-driven-services
                   ai-batch-processing-with-kueue) ;;
