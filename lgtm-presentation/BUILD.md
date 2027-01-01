@@ -91,8 +91,21 @@ come back:
 - `https://patterncatalyst.github.io/patterncatalyst-workshops-tutorials-list/`
 
 `./render-png.sh --check` renders into a temporary directory and compares each
-committed PNG; any difference means the SVG changed or the PNG is stale. A
-figure that is wrong is fixed in its spec under `diagrams/specs/`, never
+committed PNG; any difference means the SVG changed or the PNG is stale. Its
+output depends on the installed fonts (Red Hat Text through fontconfig), so it
+runs locally, not in CI.
+
+Every render records the SHA-256 of each figure's source SVG in
+`png/sources.sha256`. `./render-png.sh --check-sources` renders nothing and
+fails when a deck figure's SVG no longer matches its recorded hash, which is
+what happens when a spec changes and the deck is not re-rendered. It needs no
+fonts, and CI runs it in the deck job. After changing a spec the deck uses, run
+`./render-png.sh <name>`, rebuild the deck and commit the PNG with the updated
+manifest. The check catches a forgotten re-render; it cannot catch a manifest
+edited by hand without rendering, so update the manifest only through the
+script.
+
+A figure that is wrong is fixed in its spec under `diagrams/specs/`, never
 redrawn for the deck. Two specs were reworded for this deck: `00-compose-stack` (the text that numbered the Parts that share the services now reads "One compose project runs every shared service"; the SVG cross-reference check flagged the Part numbers) and `19-enricher-vs-table-join` (a self-reference removed).
 
 ## Determinism

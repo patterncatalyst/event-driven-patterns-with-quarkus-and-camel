@@ -10,7 +10,9 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 SCAN=(bash scripts/voice/scan.sh)
 
 SITE_ROOTS=(_docs _parts _example_pages _includes _layouts index.html chapters.html README.md bibliography.md diagrams lgtm-presentation/text lgtm-presentation/BUILD.md lgtm-presentation/edits)
-SITE_ROOTS=($(for p in "${SITE_ROOTS[@]}"; do [[ -e "$p" ]] && echo "$p"; done))
+present=()
+for p in "${SITE_ROOTS[@]}"; do [[ -e "$p" ]] && present+=("$p"); done
+SITE_ROOTS=("${present[@]}")
 EXAMPLE_ROOTS=()
 [[ -d examples ]] && EXAMPLE_ROOTS=(examples)
 
