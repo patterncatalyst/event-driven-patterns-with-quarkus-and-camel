@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1670 740" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
+<text x="835.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Component diagram: inventory-service as a saga participant</text>
+<text x="835.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">one route per job: read the commands, reserve, release, compensate, reply</text>
+<rect x="330" y="80" width="1000" height="510" rx="8" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="342" y="99" font-size="12.5" font-weight="700" fill="#333333">inventory-service</text>
+<text x="342" y="114" font-size="10.5" fill="#666666">[Container: Quarkus, Camel]</text>
+<path d="M30,110 L280,110 A10,31.0 0 0 1 280,172 L30,172 A10,31.0 0 0 1 30,110 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M280,110 A10,31.0 0 0 0 280,172" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="151.0" y="138.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.inventory.reserved</text>
+<text x="151.0" y="153.5" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<path d="M30,200 L280,200 A10,31.0 0 0 1 280,262 L30,262 A10,31.0 0 0 1 30,200 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M280,200 A10,31.0 0 0 0 280,262" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="151.0" y="228.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.inventory.insufficient</text>
+<text x="151.0" y="243.5" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<path d="M30,321 L280,321 A10,31.0 0 0 1 280,383 L30,383 A10,31.0 0 0 1 30,321 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M280,321 A10,31.0 0 0 0 280,383" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="151.0" y="349.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.inventory.commands</text>
+<text x="151.0" y="364.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<rect x="405" y="140" width="210" height="105" rx="9" fill="#ffffff" stroke="#e8870c" stroke-width="2"/>
+<text x="510.0" y="174.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">StockReplyRoute</text>
+<text x="510.0" y="188.7" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Component: Camel route]</text>
+<text x="510.0" y="206.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Publishes the reply as a</text>
+<text x="510.0" y="221.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">CloudEvent</text>
+<rect x="405" y="300" width="210" height="105" rx="9" fill="#ffffff" stroke="#e8870c" stroke-width="2"/>
+<text x="510.0" y="334.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">StockCommandsRoute</text>
+<text x="510.0" y="348.7" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Component: Camel route]</text>
+<text x="510.0" y="366.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Routes each command by its type</text>
+<text x="510.0" y="381.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">header</text>
+<rect x="730" y="150" width="230" height="115" rx="9" fill="#ffffff" stroke="#e8870c" stroke-width="2"/>
+<text x="845.0" y="182.3" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">ReserveStockRoute</text>
+<text x="845.0" y="196.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Component: Camel route, saga</text>
+<text x="845.0" y="210.5" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">SUPPORTS]</text>
+<text x="845.0" y="228.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Joins the saga when the command</text>
+<text x="845.0" y="242.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">carries one</text>
+<rect x="730" y="450" width="230" height="105" rx="9" fill="#ffffff" stroke="#e8870c" stroke-width="2"/>
+<text x="845.0" y="491.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">ReleaseStockRoute</text>
+<text x="845.0" y="505.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Component: Camel route]</text>
+<text x="845.0" y="524.0" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">The explicit undo a workflow sends</text>
+<rect x="1070" y="150" width="240" height="105" rx="9" fill="#ffffff" stroke="#e8870c" stroke-width="2"/>
+<text x="1190.0" y="191.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">ReleaseCompensationRoute</text>
+<text x="1190.0" y="205.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Component: Camel route]</text>
+<text x="1190.0" y="224.0" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">The undo the coordinator calls</text>
+<rect x="1070" y="310" width="240" height="115" rx="9" fill="#ffffff" stroke="#e8870c" stroke-width="2"/>
+<text x="1190.0" y="349.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">ReservationService</text>
+<text x="1190.0" y="363.7" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Component: CDI bean, @Transactional]</text>
+<text x="1190.0" y="381.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Idempotent reserve and release that</text>
+<text x="1190.0" y="396.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">commute</text>
+<rect x="1430" y="150" width="220" height="105" rx="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/>
+<text x="1540.0" y="200.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">LRA coordinator</text>
+<text x="1540.0" y="215.0" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[External Container: Narayana]</text>
+<path d="M1430,319 L1430,416 A110.0,9 0 0 0 1650,416 L1650,319 A110.0,9 0 0 0 1430,319 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M1430,319 A110.0,9 0 0 0 1650,319" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="1540.0" y="357.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">inventory schema</text>
+<text x="1540.0" y="371.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: PostgreSQL]</text>
+<text x="1540.0" y="389.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">inventory_item, reservation</text>
+<path d="M290.0,352.2 L405.0,352.4" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="359.0" y="344.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Consumes</text>
+<text x="359.0" y="344.4" font-size="11.0" fill="#111111" text-anchor="middle">Consumes</text>
+<path d="M615.0,307.1 L730.0,257.3" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="680.5" y="322.0" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">ReserveStock</text>
+<text x="680.5" y="322.0" font-size="11.0" fill="#111111" text-anchor="middle">ReserveStock</text>
+<text x="680.5" y="334.8" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[direct:reserve-stock]</text>
+<text x="680.5" y="334.8" font-size="10.0" fill="#555555" text-anchor="middle">[direct:reserve-stock]</text>
+<path d="M615.0,399.5 L730.0,451.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="664.5" y="465.1" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">ReleaseStock</text>
+<text x="664.5" y="465.1" font-size="11.0" fill="#111111" text-anchor="middle">ReleaseStock</text>
+<text x="664.5" y="477.9" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[direct:release-stock]</text>
+<text x="664.5" y="477.9" font-size="10.0" fill="#555555" text-anchor="middle">[direct:release-stock]</text>
+<path d="M730.0,202.4 L615.0,197.2" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="672.5" y="177.7" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Hands the reply</text>
+<text x="672.5" y="177.7" font-size="11.0" fill="#111111" text-anchor="middle">Hands the reply</text>
+<text x="672.5" y="190.4" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[direct:reply]</text>
+<text x="672.5" y="190.4" font-size="10.0" fill="#555555" text-anchor="middle">[direct:reply]</text>
+<path d="M405.0,177.3 L290.0,160.6" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="363.0" y="158.7" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Publishes</text>
+<text x="363.0" y="158.7" font-size="11.0" fill="#111111" text-anchor="middle">Publishes</text>
+<path d="M405.0,203.9 L290.0,216.4" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="363.0" y="227.0" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Publishes</text>
+<text x="363.0" y="227.0" font-size="11.0" fill="#111111" text-anchor="middle">Publishes</text>
+<path d="M960.0,260.8 L1070.0,311.8" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1015.0" y="264.5" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">reserve()</text>
+<text x="1015.0" y="264.5" font-size="11.0" fill="#111111" text-anchor="middle">reserve()</text>
+<path d="M960.0,457.5 L1070.0,414.5" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1015.0" y="416.1" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">release()</text>
+<text x="1015.0" y="416.1" font-size="11.0" fill="#111111" text-anchor="middle">release()</text>
+<path d="M1190.0,255.0 L1190.0,310.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1158.0" y="286.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">release()</text>
+<text x="1158.0" y="286.6" font-size="11.0" fill="#111111" text-anchor="middle">release()</text>
+<path d="M1310.0,367.5 L1430.0,367.5" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1382.0" y="347.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Reads, writes</text>
+<text x="1382.0" y="347.4" font-size="11.0" fill="#111111" text-anchor="middle">Reads, writes</text>
+<text x="1382.0" y="360.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[Panache]</text>
+<text x="1382.0" y="360.1" font-size="10.0" fill="#555555" text-anchor="middle">[Panache]</text>
+<path d="M845.0,150.0 L845.0,112.0 L1540.0,112.0 L1540.0,150.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1192.5" y="127.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Joins the saga, registers the compensation</text>
+<text x="1192.5" y="127.9" font-size="11.0" fill="#111111" text-anchor="middle">Joins the saga, registers the compensation</text>
+<text x="1192.5" y="140.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[LRA over HTTP]</text>
+<text x="1192.5" y="140.6" font-size="10.0" fill="#555555" text-anchor="middle">[LRA over HTTP]</text>
+<path d="M1430.0,202.5 L1310.0,202.5" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1382.0" y="182.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Compensates</text>
+<text x="1382.0" y="182.4" font-size="11.0" fill="#111111" text-anchor="middle">Compensates</text>
+<text x="1382.0" y="195.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTP callback]</text>
+<text x="1382.0" y="195.1" font-size="10.0" fill="#555555" text-anchor="middle">[HTTP callback]</text>
+<rect x="30" y="640" width="1296" height="70" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="40" y="657" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="40" y="666" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="74" y="677" font-size="11" fill="#333333">container: queue / topic</text>
+<rect x="40" y="686" width="26" height="13" rx="3" fill="#ffffff" stroke="#e8870c" stroke-width="1.5"/>
+<text x="74" y="697" font-size="11" fill="#333333">component</text>
+<rect x="360" y="666" width="26" height="13" rx="3" fill="#f4f4f4" stroke="#888888" stroke-width="1.5"/>
+<text x="394" y="677" font-size="11" fill="#333333">external container</text>
+<rect x="360" y="686" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="394" y="697" font-size="11" fill="#333333">container: data store</text>
+<rect x="680" y="666" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="714" y="677" font-size="11" fill="#333333">container boundary</text>
+<path d="M680,693 L704,693" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="714" y="697" font-size="11" fill="#333333">relationship (synchronous)</text>
+<path d="M1000,673 L1024,673" stroke="#555555" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="1034" y="677" font-size="11" fill="#333333">asynchronous (Kafka)</text>
+</svg>

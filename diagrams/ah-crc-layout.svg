@@ -1,53 +1,113 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 910" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
 <defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
-<rect x="20" y="60" width="220" height="380" rx="12" fill="#fafafa" stroke="#ddd"/>
-<text x="32" y="80" font-size="12" font-weight="700" fill="#888">On the host</text>
-<rect x="260" y="60" width="220" height="380" rx="12" fill="#fff8ef" stroke="#ddd"/>
-<text x="272" y="80" font-size="12" font-weight="700" fill="#888">Namespace edp-operators</text>
-<rect x="500" y="60" width="480" height="380" rx="12" fill="#fafafa" stroke="#ddd"/>
-<text x="512" y="80" font-size="12" font-weight="700" fill="#888">Namespace edp</text>
-<rect x="35" y="100" width="190" height="60" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="130.0" y="128.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">install.sh, deploy.sh</text>
-<text x="130.0" y="145.0" font-size="11.5" fill="#555555" text-anchor="middle">context crc-admin</text>
-<rect x="35" y="190" width="190" height="60" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="130.0" y="218.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">buildah, skopeo</text>
-<text x="130.0" y="235.0" font-size="11.5" fill="#555555" text-anchor="middle">rootless</text>
-<rect x="35" y="380" width="190" height="50" rx="9" fill="#eef4fb" stroke="#2f6db5" stroke-width="2"/>
-<text x="130.0" y="403.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">curl --cacert</text>
-<text x="130.0" y="420.0" font-size="11.5" fill="#555555" text-anchor="middle">ingress CA</text>
-<rect x="275" y="100" width="190" height="50" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="370.0" y="123.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">OperatorGroup</text>
-<text x="370.0" y="140.0" font-size="11.5" fill="#555555" text-anchor="middle">targets edp</text>
-<rect x="275" y="170" width="190" height="90" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
-<text x="370.0" y="198.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Subscription Strimzi</text>
-<text x="370.0" y="215.0" font-size="11.5" fill="#555555" text-anchor="middle">community-operators</text>
-<text x="370.0" y="230.0" font-size="11.5" fill="#555555" text-anchor="middle">strimzi-1.x, Manual</text>
-<text x="370.0" y="245.0" font-size="11.5" fill="#555555" text-anchor="middle">startingCSV pinned</text>
-<rect x="275" y="280" width="190" height="90" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
-<text x="370.0" y="308.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Subscription CNPG</text>
-<text x="370.0" y="325.0" font-size="11.5" fill="#555555" text-anchor="middle">certified-operators</text>
-<text x="370.0" y="340.0" font-size="11.5" fill="#555555" text-anchor="middle">stable-v1, Manual</text>
-<text x="370.0" y="355.0" font-size="11.5" fill="#555555" text-anchor="middle">startingCSV pinned</text>
-<rect x="520" y="100" width="210" height="60" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="625.0" y="128.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Kafka edp</text>
-<text x="625.0" y="145.0" font-size="11.5" fill="#555555" text-anchor="middle">KRaft, one broker</text>
-<rect x="520" y="190" width="210" height="60" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="625.0" y="218.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Cluster edp-pg</text>
-<text x="625.0" y="235.0" font-size="11.5" fill="#555555" text-anchor="middle">role edp with REPLICATION</text>
-<rect x="750" y="100" width="210" height="70" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="855.0" y="125.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">KafkaConnect</text>
-<text x="855.0" y="142.5" font-size="11.5" fill="#555555" text-anchor="middle">image built into the</text>
-<text x="855.0" y="157.5" font-size="11.5" fill="#555555" text-anchor="middle">ImageStream edp-connect</text>
-<rect x="750" y="190" width="210" height="60" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-<text x="855.0" y="218.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">KafkaConnector</text>
-<text x="855.0" y="235.0" font-size="11.5" fill="#555555" text-anchor="middle">order-outbox</text>
-<rect x="520" y="370" width="440" height="60" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
-<text x="740.0" y="398.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">order-service, image by digest</text>
-<text x="740.0" y="415.0" font-size="11.5" fill="#555555" text-anchor="middle">Service and edge-TLS Route, restricted-v2</text>
-<path d="M465,215 L520,130" fill="none" stroke="#b8650a" stroke-width="2" marker-end="url(#am)"/>
-<path d="M465,325 L520,220" fill="none" stroke="#b8650a" stroke-width="2" marker-end="url(#am)"/>
-<path d="M225,405 L520,400" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<text x="378.5" y="392.5" font-size="11" fill="#ffffff" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">HTTPS</text>
-<text x="378.5" y="392.5" font-size="11" fill="#555" text-anchor="middle">HTTPS</text>
-<text x="500" y="30" font-size="15" fill="#444444" text-anchor="middle" font-weight="700">Operators come from the catalogs at pinned versions and watch only the project</text>
+<text x="730.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Deployment diagram: the outbox on OpenShift Local</text>
+<text x="730.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">operators come from the catalogs at pinned versions and watch only the project</text>
+<rect x="20" y="70" width="1420" height="720" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="32" y="89" font-size="12.5" font-weight="700" fill="#333333">Host</text>
+<text x="32" y="104" font-size="10.5" fill="#666666">[Deployment Node: Linux, rootless tools]</text>
+<rect x="350" y="110" width="1070" height="660" rx="8" fill="#f4f7fb" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="362" y="129" font-size="12.5" font-weight="700" fill="#333333">OpenShift Local</text>
+<text x="362" y="144" font-size="10.5" fill="#666666">[Deployment Node: CRC 2.64.0, OpenShift 4.22.14, one-node VM]</text>
+<rect x="370" y="170" width="270" height="180" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="382" y="189" font-size="12.5" font-weight="700" fill="#333333">openshift-image-registry</text>
+<text x="382" y="204" font-size="10.5" fill="#666666">[Deployment Node: Namespace]</text>
+<rect x="370" y="370" width="270" height="330" rx="8" fill="#fff8ef" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="382" y="389" font-size="12.5" font-weight="700" fill="#333333">edp-operators</text>
+<text x="382" y="404" font-size="10.5" fill="#666666">[Deployment Node: Namespace, OperatorGroup]</text>
+<rect x="760" y="170" width="640" height="530" rx="8" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="772" y="189" font-size="12.5" font-weight="700" fill="#333333">edp</text>
+<text x="772" y="204" font-size="10.5" fill="#666666">[Deployment Node: Namespace (project)]</text>
+<rect x="40" y="205" width="200" height="115" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="140.0" y="244.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">build-and-copy.sh</text>
+<text x="140.0" y="258.6" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: buildah, skopeo]</text>
+<text x="140.0" y="276.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Builds order-service and</text>
+<text x="140.0" y="291.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">copies it with its digest</text>
+<rect x="40" y="420" width="200" height="125" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="140.0" y="457.3" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">install.sh, deploy.sh</text>
+<text x="140.0" y="471.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: oc, context</text>
+<text x="140.0" y="485.5" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">crc-admin]</text>
+<text x="140.0" y="503.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Apply the Subscriptions and</text>
+<text x="140.0" y="517.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">the edp manifests</text>
+<rect x="40" y="580" width="200" height="100" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="140.0" y="627.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">curl</text>
+<text x="140.0" y="642.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: --cacert ingress CA]</text>
+<rect x="390" y="225" width="230" height="105" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="505.0" y="259.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Image registry</text>
+<text x="505.0" y="273.6" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: default route]</text>
+<text x="505.0" y="291.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">ImageStreams order-service and</text>
+<text x="505.0" y="306.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">edp-connect</text>
+<rect x="390" y="425" width="230" height="120" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="505.0" y="466.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Strimzi operator</text>
+<text x="505.0" y="481.5" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: community-operators,</text>
+<text x="505.0" y="495.1" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">strimzi-1.x]</text>
+<text x="505.0" y="513.3" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Manual approval, startingCSV v1.3.1</text>
+<rect x="390" y="565" width="230" height="120" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="505.0" y="606.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">CloudNativePG operator</text>
+<text x="505.0" y="621.5" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: certified-operators,</text>
+<text x="505.0" y="635.1" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">stable-v1]</text>
+<text x="505.0" y="653.3" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Manual approval, startingCSV v1.30.1</text>
+<rect x="780" y="235" width="240" height="110" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="900.0" y="278.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Kafka edp</text>
+<text x="900.0" y="293.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Strimzi, KRaft]</text>
+<text x="900.0" y="311.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Controller and broker node pools</text>
+<rect x="1140" y="235" width="240" height="135" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="1260.0" y="284.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp-connect</text>
+<text x="1260.0" y="298.7" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: KafkaConnect, Debezium]</text>
+<text x="1260.0" y="316.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Image built into an ImageStream, runs</text>
+<text x="1260.0" y="331.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">the KafkaConnector order-outbox</text>
+<rect x="780" y="560" width="240" height="125" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="900.0" y="604.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">order-service</text>
+<text x="900.0" y="618.6" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Quarkus + Camel, by digest]</text>
+<text x="900.0" y="636.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Service and edge-TLS Route,</text>
+<text x="900.0" y="651.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">restricted-v2</text>
+<path d="M1140,564 L1140,676 A120.0,9 0 0 0 1380,676 L1380,564 A120.0,9 0 0 0 1140,564 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M1140,564 A120.0,9 0 0 0 1380,564" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="1260.0" y="609.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Cluster edp-pg</text>
+<text x="1260.0" y="624.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: CloudNativePG, PostgreSQL]</text>
+<text x="1260.0" y="642.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Orders and the outbox table</text>
+<path d="M240.0,266.6 L390.0,272.8" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="296.0" y="247.0" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Pushes by digest</text>
+<text x="296.0" y="247.0" font-size="11.0" fill="#111111" text-anchor="middle">Pushes by digest</text>
+<text x="296.0" y="259.7" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[skopeo, HTTPS]</text>
+<text x="296.0" y="259.7" font-size="10.0" fill="#555555" text-anchor="middle">[skopeo, HTTPS]</text>
+<path d="M240.0,496.9 L370.0,515.6" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="305.0" y="482.1" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Subscribes</text>
+<text x="305.0" y="482.1" font-size="11.0" fill="#111111" text-anchor="middle">Subscribes</text>
+<text x="305.0" y="494.9" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[OLM]</text>
+<text x="305.0" y="494.9" font-size="10.0" fill="#555555" text-anchor="middle">[OLM]</text>
+<path d="M140.0,680.0 L140.0,728.0 L900.0,728.0 L900.0,685.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="520.0" y="743.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Posts orders</text>
+<text x="520.0" y="743.9" font-size="11.0" fill="#111111" text-anchor="middle">Posts orders</text>
+<text x="520.0" y="756.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTPS, Route]</text>
+<text x="520.0" y="756.6" font-size="10.0" fill="#555555" text-anchor="middle">[HTTPS, Route]</text>
+<path d="M640.0,511.5 L760.0,490.7" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="700.0" y="475.0" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Reconcile</text>
+<text x="700.0" y="475.0" font-size="11.0" fill="#111111" text-anchor="middle">Reconcile</text>
+<text x="700.0" y="487.7" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[watch edp]</text>
+<text x="700.0" y="487.7" font-size="10.0" fill="#555555" text-anchor="middle">[watch edp]</text>
+<path d="M1020.0,621.7 L1140.0,620.8" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1080.0" y="599.1" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Writes</text>
+<text x="1080.0" y="599.1" font-size="11.0" fill="#111111" text-anchor="middle">Writes</text>
+<text x="1080.0" y="611.9" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[JDBC]</text>
+<text x="1080.0" y="611.9" font-size="10.0" fill="#555555" text-anchor="middle">[JDBC]</text>
+<path d="M1260.0,370.0 L1260.0,555.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1208.0" y="460.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Tails the outbox</text>
+<text x="1208.0" y="460.4" font-size="11.0" fill="#111111" text-anchor="middle">Tails the outbox</text>
+<text x="1208.0" y="473.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[pgoutput]</text>
+<text x="1208.0" y="473.1" font-size="10.0" fill="#555555" text-anchor="middle">[pgoutput]</text>
+<path d="M1140.0,298.3 L1020.0,294.2" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1080.0" y="274.1" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Publishes</text>
+<text x="1080.0" y="274.1" font-size="11.0" fill="#111111" text-anchor="middle">Publishes</text>
+<text x="1080.0" y="286.9" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[edp.orders.placed]</text>
+<text x="1080.0" y="286.9" font-size="10.0" fill="#555555" text-anchor="middle">[edp.orders.placed]</text>
+<rect x="30" y="810" width="916" height="70" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="40" y="827" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="40" y="836" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="74" y="847" font-size="11" fill="#333333">container</text>
+<rect x="40" y="856" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="74" y="867" font-size="11" fill="#333333">container: data store</text>
+<rect x="340" y="836" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3"/>
+<text x="374" y="847" font-size="11" fill="#333333">deployment node boundary</text>
+<path d="M340,863 L364,863" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="374" y="867" font-size="11" fill="#333333">relationship (synchronous)</text>
 </svg>

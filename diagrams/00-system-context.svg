@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
+<text x="500.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">System Context diagram: the order-to-delivery domain</text>
+<text x="500.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">the business every example slices; no single example deploys all of it</text>
+<rect x="40" y="119.48" width="210" height="105.52" rx="18" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<circle cx="145.0" cy="112.0" r="17.0" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<text x="145.0" y="153.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Customer</text>
+<text x="145.0" y="168.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Person]</text>
+<text x="145.0" y="186.5" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Orders an item online and is</text>
+<text x="145.0" y="200.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">told at each step</text>
+<rect x="400" y="85" width="240" height="150" rx="9" fill="#eef4fb" stroke="#2f6db5" stroke-width="2"/>
+<text x="520.0" y="134.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Order-to-delivery</text>
+<text x="520.0" y="149.0" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Software System]</text>
+<text x="520.0" y="167.2" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Records the order, reserves stock,</text>
+<text x="520.0" y="181.5" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">takes the payment, books a carrier</text>
+<text x="520.0" y="195.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">and delivers the parcel</text>
+<rect x="780" y="119.48" width="200" height="105.52" rx="18" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<circle cx="880.0" cy="112.0" r="17.0" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<text x="880.0" y="153.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Operator</text>
+<text x="880.0" y="168.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Person]</text>
+<text x="880.0" y="186.5" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Follows each order through</text>
+<text x="880.0" y="200.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">traces, metrics and logs</text>
+<path d="M250.0,140.0 L400.0,140.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="325.0" y="119.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Places an order</text>
+<text x="325.0" y="119.9" font-size="11.0" fill="#111111" text-anchor="middle">Places an order</text>
+<text x="325.0" y="132.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTP]</text>
+<text x="325.0" y="132.6" font-size="10.0" fill="#555555" text-anchor="middle">[HTTP]</text>
+<path d="M400.0,195.0 L250.0,195.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="325.0" y="210.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Emails at each step</text>
+<text x="325.0" y="210.9" font-size="11.0" fill="#111111" text-anchor="middle">Emails at each step</text>
+<text x="325.0" y="223.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[email]</text>
+<text x="325.0" y="223.6" font-size="10.0" fill="#555555" text-anchor="middle">[email]</text>
+<path d="M780.0,160.0 L640.0,160.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="710.0" y="139.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Watches its telemetry</text>
+<text x="710.0" y="139.9" font-size="11.0" fill="#111111" text-anchor="middle">Watches its telemetry</text>
+<text x="710.0" y="152.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[Grafana]</text>
+<text x="710.0" y="152.6" font-size="10.0" fill="#555555" text-anchor="middle">[Grafana]</text>
+<rect x="40" y="290" width="496" height="50" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="50" y="307" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="50" y="316" width="26" height="13" rx="3" fill="#e7effa" stroke="#1f4e8c" stroke-width="1.5"/>
+<text x="84" y="327" font-size="11" fill="#333333">person</text>
+<rect x="210" y="316" width="26" height="13" rx="3" fill="#eef4fb" stroke="#2f6db5" stroke-width="1.5"/>
+<text x="244" y="327" font-size="11" fill="#333333">software system</text>
+<path d="M370,323 L394,323" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="404" y="327" font-size="11" fill="#333333">relationship</text>
+</svg>

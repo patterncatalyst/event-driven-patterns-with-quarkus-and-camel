@@ -1,29 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 660" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
 <defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
-<rect x="330" y="56" width="550" height="270" rx="12" fill="#fafafa" stroke="#ddd"/>
-<text x="342" y="76" font-size="12" font-weight="700" fill="#888">otel-lgtm container</text>
-<rect x="25" y="150" width="210" height="90" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
-<text x="130.0" y="185.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">stack-check</text>
-<text x="130.0" y="202.5" font-size="11.5" fill="#555555" text-anchor="middle">OpenTelemetry SDK</text>
-<text x="130.0" y="217.5" font-size="11.5" fill="#555555" text-anchor="middle">service.name = stack-check</text>
-<rect x="355" y="150" width="150" height="90" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="430.0" y="193.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">OTLP receiver</text>
-<text x="430.0" y="210.0" font-size="11.5" fill="#555555" text-anchor="middle">4318 http/protobuf</text>
-<rect x="700" y="80" width="160" height="56" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="780.0" y="106.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Tempo</text>
-<text x="780.0" y="123.0" font-size="11.5" fill="#555555" text-anchor="middle">traces</text>
-<rect x="700" y="172" width="160" height="56" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="780.0" y="198.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Prometheus</text>
-<text x="780.0" y="215.0" font-size="11.5" fill="#555555" text-anchor="middle">metrics</text>
-<rect x="700" y="264" width="160" height="46" rx="9" fill="#ffffff" stroke="#111111" stroke-width="2"/>
-<text x="780.0" y="285.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Loki</text>
-<text x="780.0" y="302.0" font-size="11.5" fill="#555555" text-anchor="middle">logs</text>
-<path d="M235,195 L355,195" fill="none" stroke="#b8650a" stroke-width="2" marker-end="url(#am)"/>
-<text x="301.0" y="185.0" font-size="11" fill="#ffffff" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="middle">OTLP</text>
-<text x="301.0" y="185.0" font-size="11" fill="#b8650a" text-anchor="middle">OTLP</text>
-<path d="M505,175 L700,108" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<path d="M505,195 L700,200" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<path d="M505,215 L700,287" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-<text x="450" y="26" font-size="15" fill="#444444" text-anchor="middle" font-weight="700">Three signals, one endpoint</text>
-<text x="450" y="350" font-size="11" fill="#555555" text-anchor="middle">Grafana on port 3000 queries all three with no login: Explore, then Tempo, Prometheus or Loki.</text>
+<text x="610.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Container diagram: where the telemetry lands</text>
+<text x="610.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">three signals, one OTLP endpoint; Grafana reads all three</text>
+<rect x="440" y="200" width="770" height="370" rx="8" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="452" y="219" font-size="12.5" font-weight="700" fill="#333333">otel-lgtm, one Docker container</text>
+<rect x="30" y="330" width="190" height="120" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="125.0" y="371.6" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">stack-check</text>
+<text x="125.0" y="386.2" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Quarkus, Camel]</text>
+<text x="125.0" y="404.3" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">OpenTelemetry SDK,</text>
+<text x="125.0" y="418.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">service.name = stack-check</text>
+<rect x="465" y="330" width="180" height="120" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="555.0" y="370.0" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">OpenTelemetry</text>
+<text x="555.0" y="387.5" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Collector</text>
+<text x="555.0" y="402.1" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: OTLP receiver]</text>
+<text x="555.0" y="420.2" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Listens on 4318</text>
+<path d="M760,249 L760,316 A90.0,9 0 0 0 940,316 L940,249 A90.0,9 0 0 0 760,249 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M760,249 A90.0,9 0 0 0 940,249" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="850.0" y="281.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Tempo</text>
+<text x="850.0" y="295.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: trace store]</text>
+<path d="M760,356 L760,423 A90.0,9 0 0 0 940,423 L940,356 A90.0,9 0 0 0 760,356 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M760,356 A90.0,9 0 0 0 940,356" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="850.0" y="388.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Prometheus</text>
+<text x="850.0" y="402.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: metric store]</text>
+<path d="M760,464 L760,531 A90.0,9 0 0 0 940,531 L940,464 A90.0,9 0 0 0 760,464 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M760,464 A90.0,9 0 0 0 940,464" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="850.0" y="496.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Loki</text>
+<text x="850.0" y="510.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: log store]</text>
+<rect x="1025" y="340" width="170" height="100" rx="9" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<text x="1110.0" y="378.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Grafana</text>
+<text x="1110.0" y="393.3" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: dashboards]</text>
+<text x="1110.0" y="411.4" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Port 3000, no login</text>
+<rect x="1010" y="94.48" width="200" height="85.52" rx="18" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<circle cx="1110.0" cy="87.0" r="17.0" fill="#e7effa" stroke="#1f4e8c" stroke-width="2"/>
+<text x="1110.0" y="118.8" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Operator</text>
+<text x="1110.0" y="133.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Person]</text>
+<text x="1110.0" y="151.5" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Follows a request by its</text>
+<text x="1110.0" y="165.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">signals</text>
+<path d="M220.0,390.0 L465.0,390.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="342.5" y="369.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Exports traces, metrics, logs</text>
+<text x="342.5" y="369.9" font-size="11.0" fill="#111111" text-anchor="middle">Exports traces, metrics, logs</text>
+<text x="342.5" y="382.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[OTLP, http/protobuf, lgtm:4318]</text>
+<text x="342.5" y="382.6" font-size="10.0" fill="#555555" text-anchor="middle">[OTLP, http/protobuf, lgtm:4318]</text>
+<path d="M645.0,357.2 L760.0,315.3" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="702.5" y="312.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Writes traces</text>
+<text x="702.5" y="312.4" font-size="11.0" fill="#111111" text-anchor="middle">Writes traces</text>
+<path d="M645.0,389.8 L760.0,389.7" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="702.5" y="381.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Writes metrics</text>
+<text x="702.5" y="381.9" font-size="11.0" fill="#111111" text-anchor="middle">Writes metrics</text>
+<path d="M645.0,422.8 L760.0,464.7" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="702.5" y="421.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Writes logs</text>
+<text x="702.5" y="421.9" font-size="11.0" fill="#111111" text-anchor="middle">Writes logs</text>
+<path d="M1025.0,354.9 L940.0,319.7" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="982.5" y="319.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Queries</text>
+<text x="982.5" y="319.4" font-size="11.0" fill="#111111" text-anchor="middle">Queries</text>
+<path d="M1025.0,389.8 L940.0,389.7" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="982.5" y="381.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Queries</text>
+<text x="982.5" y="381.9" font-size="11.0" fill="#111111" text-anchor="middle">Queries</text>
+<path d="M1025.0,425.1 L940.0,460.3" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="982.5" y="424.8" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Queries</text>
+<text x="982.5" y="424.8" font-size="11.0" fill="#111111" text-anchor="middle">Queries</text>
+<path d="M1110.0,180.0 L1110.0,340.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1014.0" y="217.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Explores traces, metrics, logs</text>
+<text x="1014.0" y="217.9" font-size="11.0" fill="#111111" text-anchor="middle">Explores traces, metrics, logs</text>
+<text x="1014.0" y="230.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[HTTP, localhost:3000]</text>
+<text x="1014.0" y="230.6" font-size="10.0" fill="#555555" text-anchor="middle">[HTTP, localhost:3000]</text>
+<rect x="30" y="590" width="816" height="70" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="40" y="607" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="40" y="616" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="74" y="627" font-size="11" fill="#333333">container</text>
+<rect x="40" y="636" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="74" y="647" font-size="11" fill="#333333">container: data store</text>
+<rect x="240" y="616" width="26" height="13" rx="3" fill="#e7effa" stroke="#1f4e8c" stroke-width="1.5"/>
+<text x="274" y="627" font-size="11" fill="#333333">person</text>
+<rect x="240" y="636" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="274" y="647" font-size="11" fill="#333333">group boundary</text>
+<path d="M440,623 L464,623" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="474" y="627" font-size="11" fill="#333333">relationship</text>
 </svg>

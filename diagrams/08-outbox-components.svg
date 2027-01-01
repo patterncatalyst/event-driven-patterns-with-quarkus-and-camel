@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 820" font-family="'Red Hat Text', system-ui, sans-serif" role="img">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b8650a"/></marker></defs>
+<text x="500.0" y="32" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Component diagram: order-service with a transactional outbox</text>
+<text x="500.0" y="54" font-size="12.5" font-style="italic" fill="#555555" text-anchor="middle">the outbox path writes two rows in one transaction; the dual-write routes publish from memory</text>
+<rect x="30" y="80" width="940" height="340" rx="8" fill="none" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="42" y="99" font-size="12.5" font-weight="700" fill="#333333">order-service</text>
+<text x="42" y="114" font-size="10.5" fill="#666666">[Container: Quarkus, Camel]</text>
+<rect x="390" y="125" width="220" height="105" rx="9" fill="#ffffff" stroke="#e8870c" stroke-width="2"/>
+<text x="500.0" y="159.1" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">OrderResource</text>
+<text x="500.0" y="173.7" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Component: Quarkus REST]</text>
+<text x="500.0" y="191.8" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">POST /orders and POST</text>
+<text x="500.0" y="206.1" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">/orders/dual-write</text>
+<rect x="60" y="290" width="240" height="105" rx="9" fill="#ffffff" stroke="#e8870c" stroke-width="2"/>
+<text x="180.0" y="331.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">DualWriteCommitFirstRoute</text>
+<text x="180.0" y="345.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Component: Camel route]</text>
+<text x="180.0" y="363.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Saves the order, then publishes</text>
+<rect x="390" y="290" width="220" height="105" rx="9" fill="#ffffff" stroke="#e8870c" stroke-width="2"/>
+<text x="500.0" y="317.3" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">OrderService</text>
+<text x="500.0" y="331.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Component: CDI bean,</text>
+<text x="500.0" y="345.5" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">@Transactional]</text>
+<text x="500.0" y="363.6" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Saves the order and fires</text>
+<text x="500.0" y="377.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">OrderPlacedEvent</text>
+<rect x="700" y="290" width="240" height="105" rx="9" fill="#ffffff" stroke="#e8870c" stroke-width="2"/>
+<text x="820.0" y="331.2" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">DualWritePublishFirstRoute</text>
+<text x="820.0" y="345.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Component: Camel route]</text>
+<text x="820.0" y="363.9" font-size="11.0" font-weight="400" fill="#333333" text-anchor="middle">Publishes, then saves the order</text>
+<path d="M190,479 L190,556 A90.0,9 0 0 0 370,556 L370,479 A90.0,9 0 0 0 190,479 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M190,479 A90.0,9 0 0 0 370,479" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="280.0" y="509.6" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">orders.orders</text>
+<text x="280.0" y="524.1" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: PostgreSQL</text>
+<text x="280.0" y="537.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">table]</text>
+<path d="M390,479 L390,556 A95.0,9 0 0 0 580,556 L580,479 A95.0,9 0 0 0 390,479 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M390,479 A95.0,9 0 0 0 580,479" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="485.0" y="516.4" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">orders.outboxevent</text>
+<text x="485.0" y="530.9" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: PostgreSQL table]</text>
+<rect x="680" y="470" width="190" height="95" rx="9" fill="#f4f4f4" stroke="#888888" stroke-width="2"/>
+<text x="775.0" y="508.6" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">Kafka Connect</text>
+<text x="775.0" y="523.1" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[External Container: Debezium,</text>
+<text x="775.0" y="536.8" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">EventRouter]</text>
+<path d="M70,630 L930,630 A10,35.0 0 0 1 930,700 L70,700 A10,35.0 0 0 1 70,630 Z" fill="#fff8ef" stroke="#e8870c" stroke-width="2"/>
+<path d="M930,630 A10,35.0 0 0 0 930,700" fill="none" stroke="#e8870c" stroke-width="2"/>
+<text x="496.0" y="662.9" font-size="13.5" font-weight="700" fill="#111111" text-anchor="middle">edp.orders.placed</text>
+<text x="496.0" y="677.4" font-size="10.5" font-weight="400" fill="#555555" text-anchor="middle">[Container: Kafka topic]</text>
+<path d="M500.0,230.0 L500.0,290.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="548.0" y="264.1" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Calls place()</text>
+<text x="548.0" y="264.1" font-size="11.0" fill="#111111" text-anchor="middle">Calls place()</text>
+<path d="M398.2,230.0 L281.8,290.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="328.0" y="213.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Sends the order</text>
+<text x="328.0" y="213.9" font-size="11.0" fill="#111111" text-anchor="middle">Sends the order</text>
+<text x="328.0" y="226.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[direct:commit-first]</text>
+<text x="328.0" y="226.6" font-size="10.0" fill="#555555" text-anchor="middle">[direct:commit-first]</text>
+<path d="M601.8,230.0 L718.2,290.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="676.0" y="215.9" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Sends the order</text>
+<text x="676.0" y="215.9" font-size="11.0" fill="#111111" text-anchor="middle">Sends the order</text>
+<text x="676.0" y="228.6" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[direct:publish-first]</text>
+<text x="676.0" y="228.6" font-size="10.0" fill="#555555" text-anchor="middle">[direct:publish-first]</text>
+<path d="M300.0,342.5 L390.0,342.5" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="345.0" y="332.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Calls save()</text>
+<text x="345.0" y="332.6" font-size="11.0" fill="#111111" text-anchor="middle">Calls save()</text>
+<path d="M700.0,342.5 L610.0,342.5" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="655.0" y="332.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Calls save()</text>
+<text x="655.0" y="332.6" font-size="11.0" fill="#111111" text-anchor="middle">Calls save()</text>
+<path d="M401.0,395.0 L345.3,470.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="303.1" y="430.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Inserts the order</text>
+<text x="303.1" y="430.4" font-size="11.0" fill="#111111" text-anchor="middle">Inserts the order</text>
+<text x="303.1" y="443.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[Panache]</text>
+<text x="303.1" y="443.1" font-size="10.0" fill="#555555" text-anchor="middle">[Panache]</text>
+<path d="M508.0,395.0 L490.9,470.0" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="579.4" y="430.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Inserts the event row</text>
+<text x="579.4" y="430.4" font-size="11.0" fill="#111111" text-anchor="middle">Inserts the event row</text>
+<text x="579.4" y="443.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[outbox extension]</text>
+<text x="579.4" y="443.1" font-size="10.0" fill="#555555" text-anchor="middle">[outbox extension]</text>
+<path d="M680.0,517.5 L580.0,517.5" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="630.0" y="489.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Tails inserts</text>
+<text x="630.0" y="489.4" font-size="11.0" fill="#111111" text-anchor="middle">Tails inserts</text>
+<text x="630.0" y="502.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[WAL]</text>
+<text x="630.0" y="502.1" font-size="10.0" fill="#555555" text-anchor="middle">[WAL]</text>
+<path d="M180.0,395.0 L180.0,630.0" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="134.0" y="510.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Publishes</text>
+<text x="134.0" y="510.4" font-size="11.0" fill="#111111" text-anchor="middle">Publishes</text>
+<text x="134.0" y="523.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[camel-kafka]</text>
+<text x="134.0" y="523.1" font-size="10.0" fill="#555555" text-anchor="middle">[camel-kafka]</text>
+<path d="M775.0,565.0 L775.0,630.0" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="685.0" y="601.6" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Routes by topic column</text>
+<text x="685.0" y="601.6" font-size="11.0" fill="#111111" text-anchor="middle">Routes by topic column</text>
+<path d="M910.0,395.0 L910.0,630.0" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="954.0" y="510.4" font-size="11.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">Publishes</text>
+<text x="954.0" y="510.4" font-size="11.0" fill="#111111" text-anchor="middle">Publishes</text>
+<text x="954.0" y="523.1" font-size="10.0" fill="#ffffff" stroke="#ffffff" stroke-width="4" paint-order="stroke" text-anchor="middle">[camel-kafka]</text>
+<text x="954.0" y="523.1" font-size="10.0" fill="#555555" text-anchor="middle">[camel-kafka]</text>
+<rect x="60" y="730" width="896" height="70" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="70" y="747" font-size="11" font-weight="700" fill="#555555">Key</text>
+<rect x="70" y="756" width="26" height="13" rx="3" fill="#ffffff" stroke="#e8870c" stroke-width="1.5"/>
+<text x="104" y="767" font-size="11" fill="#333333">component</text>
+<rect x="70" y="776" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="104" y="787" font-size="11" fill="#333333">container: data store</text>
+<rect x="290" y="756" width="26" height="13" rx="3" fill="#f4f4f4" stroke="#888888" stroke-width="1.5"/>
+<text x="324" y="767" font-size="11" fill="#333333">external container</text>
+<rect x="290" y="776" width="26" height="13" rx="3" fill="#fff8ef" stroke="#e8870c" stroke-width="1.5"/>
+<text x="324" y="787" font-size="11" fill="#333333">container: queue / topic</text>
+<rect x="510" y="756" width="26" height="13" rx="3" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="544" y="767" font-size="11" fill="#333333">container boundary</text>
+<path d="M510,783 L534,783" stroke="#555555" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="544" y="787" font-size="11" fill="#333333">relationship (synchronous)</text>
+<path d="M730,763 L754,763" stroke="#555555" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="764" y="767" font-size="11" fill="#333333">asynchronous (Kafka)</text>
+</svg>

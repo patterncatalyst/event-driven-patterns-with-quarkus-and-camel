@@ -11,7 +11,7 @@ The `edp` cluster is one Kafka in one namespace. If it is lost, the orders in it
 
 A consumer's position is a committed offset, stored per group in the cluster it reads from. The copy of a topic is another topic in another cluster, and Kafka does not promise that a record has the same offset in both. A consumer that moves with its old position reads the wrong record. One that moves with no position starts at the beginning and processes everything again, or at the end and skips what it had not read.
 
-{% include excalidraw.html file="34-two-clusters" alt="The cluster edp holds the topic edp.orders.placed, the group notification-service and the offset-syncs topic; MirrorMaker 2 workers run a source connector that copies records and a checkpoint connector that translates group offsets; the cluster edp-dr receives the topic under the same name, the group and the checkpoints topic" caption="Figure 34.1: One direction, edp to edp-dr, with the same topic names on both sides" %}
+{% include excalidraw.html file="34-two-clusters" alt="In the namespace edp-kafka the MirrorMaker 2 workers edp-mm2 sit between the clusters edp and edp-dr; the source connector copies edp.orders.placed to edp-dr under the same name and writes offset syncs on edp; the checkpoint connector reads the syncs and the committed offsets of the group notification-service, writes edp.checkpoints.internal on edp-dr and sets the group's translated offsets there" caption="Figure 34.1: One direction, edp to edp-dr, with the same topic names on both sides" %}
 
 ## Learning objectives
 

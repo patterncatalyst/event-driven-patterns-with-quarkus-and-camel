@@ -128,7 +128,7 @@ kubectl -n edp-kafka exec edp-broker-0 -- /opt/kafka/bin/kafka-metadata-quorum.s
 
 It prints the controller as `LeaderId` and as the only entry in `CurrentVoters`, and the broker as the only entry in `CurrentObservers`. A broker is an observer: it fetches the metadata log from the controller and does not vote on it.
 
-{% include excalidraw.html file="28-kraft-roles" alt="The controller node is the leader and the only voter of the metadata quorum; the broker node observes it and fetches metadata; applications connect to the broker through the bootstrap Service" caption="Figure 28.2: The controller holds the quorum, the broker observes it, and clients talk only to the broker" %}
+{% include excalidraw.html file="28-kraft-roles" alt="In the namespace edp-kafka the controller pod leads the metadata quorum as its only voter and the broker pod observes it and fetches metadata, each with its own volume; order-service and notification-service in the namespace edp reach the broker through the bootstrap Service edp-kafka-bootstrap" caption="Figure 28.2: The controller holds the quorum, the broker observes it, and clients talk only to the broker" %}
 
 Dedicated controllers are what Strimzi's documentation suggests for production, and dual-role nodes for development and testing. A majority of the controllers must be alive for the cluster to stay available, and surviving N failures takes 2N + 1 controllers (Apache Kafka, KRaft operations), so a real cluster runs at least three. One controller and one broker are the smallest cluster that shows the two roles apart. Setting `roles: [controller, broker]` on a single pool gives the dual-role form, which saves a pod and a gigabyte and hides the distinction.
 

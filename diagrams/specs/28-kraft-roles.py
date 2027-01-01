@@ -1,33 +1,54 @@
-"""The metadata quorum: one controller leads and votes, one broker observes, clients reach the broker."""
+"""C4 deployment view of the KRaft roles: in namespace edp-kafka one controller pod leads the metadata
+quorum, one broker pod observes it and holds the partitions, and the applications in namespace edp
+reach only the broker through the bootstrap Service."""
 
 from generate_diagram import emit
 
 emit(
     "28-kraft-roles",
-    1000,
-    420,
-    bands=[
-        {"x": 20, "y": 60, "w": 960, "h": 300, "fill": "#fafafa", "label": "Namespace edp-kafka"},
+    1260,
+    690,
+    title="Deployment diagram: the KRaft roles on minikube",
+    subtitle="one controller keeps the metadata, one broker keeps the partitions, clients reach only the broker",
+    boundaries=[
+        {"id": "mk", "x": 20, "y": 70, "w": 1220, "h": 480, "kind": "deployment",
+         "name": "minikube profile edp", "tech": "Kubernetes, docker driver, containerd",
+         "fill": "#fafafa"},
+        {"id": "nskafka", "x": 40, "y": 120, "w": 900, "h": 410, "kind": "deployment",
+         "name": "edp-kafka", "tech": "Namespace", "fill": "#f4f7fb"},
+        {"id": "ctrlpod", "x": 60, "y": 170, "w": 230, "h": 340, "kind": "deployment",
+         "name": "edp-controller-<id>", "tech": "Pod, StrimziPodSet", "fill": "#ffffff"},
+        {"id": "brokerpod", "x": 390, "y": 170, "w": 230, "h": 340, "kind": "deployment",
+         "name": "edp-broker-<id>", "tech": "Pod, StrimziPodSet", "fill": "#ffffff"},
+        {"id": "svc", "x": 690, "y": 305, "w": 230, "h": 60, "kind": "deployment",
+         "name": "edp-kafka-bootstrap", "tech": "Service, port 9092", "fill": "#ffffff"},
+        {"id": "nsapps", "x": 980, "y": 120, "w": 240, "h": 410, "kind": "deployment",
+         "name": "edp", "tech": "Namespace", "fill": "#f4f7fb"},
     ],
-    nodes=[
-        {"x": 60, "y": 130, "w": 260, "h": 110, "style": "accent", "lines": ["edp-controller-<id>", "role: controller", "LeaderId, the only voter"]},
-        {"x": 380, "y": 130, "w": 260, "h": 110, "style": "box", "lines": ["edp-broker-<id>", "role: broker", "the only observer"]},
-        {"x": 720, "y": 130, "w": 230, "h": 110, "style": "ink", "lines": ["Service", "edp-kafka-bootstrap", "port 9092"]},
-        {"x": 60, "y": 280, "w": 260, "h": 50, "style": "ghost", "lines": ["metadata log (cluster state)"]},
-        {"x": 380, "y": 280, "w": 260, "h": 50, "style": "ghost", "lines": ["partitions on its own volume"]},
-        {"x": 720, "y": 280, "w": 230, "h": 50, "style": "box", "lines": ["order-service, notification-service"]},
+    c4=[
+        {"id": "ctrl", "kind": "container", "x": 80, "y": 225, "w": 190, "h": 120,
+         "name": "Kafka controller", "tech": "Kafka, roles: controller",
+         "desc": "Leader and the only voter of the metadata quorum"},
+        {"id": "ctrlvol", "kind": "container_db", "x": 80, "y": 385, "w": 190, "h": 105,
+         "name": "Data volume", "tech": "PersistentVolumeClaim, 2Gi", "desc": "The metadata log"},
+        {"id": "broker", "kind": "container", "x": 410, "y": 225, "w": 190, "h": 120,
+         "name": "Kafka broker", "tech": "Kafka, roles: broker",
+         "desc": "The only observer of the quorum, serves every client"},
+        {"id": "brokervol", "kind": "container_db", "x": 410, "y": 385, "w": 190, "h": 105,
+         "name": "Data volume", "tech": "PersistentVolumeClaim, 2Gi",
+         "desc": "The partitions and a copy of the metadata log"},
+        {"id": "order", "kind": "container", "x": 1000, "y": 180, "w": 200, "h": 100,
+         "name": "order-service", "tech": "Quarkus + Camel, Deployment"},
+        {"id": "notify", "kind": "container", "x": 1000, "y": 390, "w": 200, "h": 100,
+         "name": "notification-service", "tech": "Quarkus + Camel, Deployment"},
     ],
-    edges=[
-        {"x1": 380, "y1": 170, "x2": 320, "y2": 170, "amber": True, "label": "fetches metadata", "ly": -10},
-        {"x1": 720, "y1": 185, "x2": 640, "y2": 185},
-        {"x1": 190, "y1": 240, "x2": 190, "y2": 280, "dashed": True},
-        {"x1": 510, "y1": 240, "x2": 510, "y2": 280, "dashed": True},
-        {"x1": 835, "y1": 280, "x2": 835, "y2": 240},
+    rels=[
+        {"src": "broker", "dst": "ctrl", "label": "Fetches metadata", "tech": "KRaft", "ly": -20},
+        {"src": "ctrl", "dst": "ctrlvol", "label": "Appends", "lx": 36},
+        {"src": "broker", "dst": "brokervol", "label": "Writes", "lx": 32},
+        {"src": "svc", "dst": "brokerpod", "label": "Routes to", "ly": -12},
+        {"src": "order", "dst": "svc", "label": "Publishes", "tech": "Kafka", "lx": -36, "ly": -16},
+        {"src": "notify", "dst": "svc", "label": "Consumes", "tech": "Kafka", "lx": -36, "ly": 16},
     ],
-    notes=[
-        {"x": 500, "y": 30, "anchor": "middle", "bold": True, "size": 15, "color": "#444444",
-         "text": "A controller keeps the metadata, a broker keeps the partitions, clients reach only the broker"},
-        {"x": 500, "y": 395, "anchor": "middle", "size": 13, "color": "#555555",
-         "text": "One controller is a quorum of one: it tolerates no loss"},
-    ],
+    key={"x": 30, "y": 570, "cols": 3, "colw": 300},
 )
